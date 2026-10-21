@@ -1,0 +1,114 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-10-20T21:01:11.675440+00:00",
+  "recorded_at": "2026-10-20T21:00:54.476003+00:00",
+  "results_file": "20261020T230054_cfa9d2f9-e1b1-47df-809a-c262f244c751.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "loky",
+    "max_n_workers": 1
+  },
+  "run_id": "cfa9d2f9-e1b1-47df-809a-c262f244c751",
+  "system": {
+    "cpu": {
+      "architecture": "arm64",
+      "logical_cores": 10,
+      "manufacturer": "Apple",
+      "model": "Apple M4",
+      "physical_cores": 10
+    },
+    "os": {
+      "family": "Darwin",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "version": "25.6.0"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "conda-forge",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "conda-forge",
+        "version": "2.5.0"
+      },
+      "pandas": {
+        "channel": "conda-forge",
+        "version": "3.0.3"
+      },
+      "scikit-learn": {
+        "channel": "conda-forge",
+        "version": "1.10.dev0"
+      },
+      "scipy": {
+        "channel": "conda-forge",
+        "version": "1.18.0"
+      }
+    },
+    "pixi": {
+      "environment": "newaccelerate-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.6 free-threading build | packaged by conda-forge | (main, Jun 12 2026, 08:50:34) [Clang 20.1.8 ]"
+    },
+    "threadpool_libraries": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 10,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": null,
+        "internal_api": "newaccelerate",
+        "num_threads": null,
+        "threading_layer": null,
+        "user_api": "blas",
+        "version": null
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 5.523168087005615,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-10-20T21:00:54.477988+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 4.059981107711792,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-10-20T21:01:00.304603+00:00",
+      "speedup": 1.360392558604411
+    },
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 2.9548439979553223,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-10-20T21:01:04.900053+00:00",
+      "speedup": 1.8691910946322408
+    },
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 3.011791706085205,
+      "error": null,
+      "n_jobs": 10,
+      "recorded_at": "2026-10-20T21:01:08.663680+00:00",
+      "speedup": 1.8338479636046126
+    }
+  ]
+}
