@@ -51,7 +51,7 @@ pypi-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend
 # conda-forge environments with selectable BLAS/LAPACK implementations.
 # ---------------------------------------------------------------------------
 [feature.openblas-pthreads-deps.dependencies]
-libopenblas = { version = "*", build = "*pthreads*" }
+libopenblas = { version = "==0.3.34", build = "*pthreads*" }
 numpy = "*"
 scipy = "*"
 scikit-learn = "*"
@@ -67,7 +67,7 @@ openblas-pthreads-freethreading-threading = "python regression_pipeline_tuning.p
 openblas-pthreads-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
 
 [feature.openblas-openmp-deps.dependencies]
-libopenblas = { version = "*", build = "*openmp*" }
+libopenblas = { version = "==0.3.34", build = "*openmp*" }
 numpy = "*"
 scipy = "*"
 scikit-learn = "*"
