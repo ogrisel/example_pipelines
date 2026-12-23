@@ -1,0 +1,115 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-10-21T08:21:55.015493+00:00",
+  "recorded_at": "2026-10-21T08:21:36.967567+00:00",
+  "results_file": "20261021T102136_99d97bcf-92ac-4262-8cb9-6c54272683e1.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "threading",
+    "max_n_workers": 1
+  },
+  "run_id": "99d97bcf-92ac-4262-8cb9-6c54272683e1",
+  "system": {
+    "cpu": {
+      "architecture": "arm64",
+      "logical_cores": 10,
+      "manufacturer": "Apple",
+      "model": "Apple M4",
+      "physical_cores": 10
+    },
+    "os": {
+      "family": "Darwin",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "version": "25.6.0"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "conda-forge",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "conda-forge",
+        "version": "2.5.0"
+      },
+      "pandas": {
+        "channel": "conda-forge",
+        "version": "3.0.3"
+      },
+      "scikit-learn": {
+        "channel": "conda-forge",
+        "version": "1.10.dev0"
+      },
+      "scipy": {
+        "channel": "conda-forge",
+        "version": "1.18.0"
+      }
+    },
+    "pixi": {
+      "environment": "openblas-openmp-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.6 free-threading build | packaged by conda-forge | (main, Jun 12 2026, 08:50:34) [Clang 20.1.8 ]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "VORTEX",
+        "internal_api": "openblas",
+        "num_threads": 10,
+        "prefix": "libopenblas",
+        "threading_layer": "openmp",
+        "user_api": "blas",
+        "version": "0.3.34"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 10,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654155135154724,
+      "duration_s": 7.237049102783203,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-10-21T08:21:36.969211+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654155135154724,
+      "duration_s": 4.319226980209351,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-10-21T08:21:44.227971+00:00",
+      "speedup": 1.6755426690802036
+    },
+    {
+      "best_r2": 0.8654155135154724,
+      "duration_s": 4.101522922515869,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-10-21T08:21:48.561758+00:00",
+      "speedup": 1.7644785216375205
+    },
+    {
+      "best_r2": 0.8654155135154724,
+      "duration_s": 2.338472843170166,
+      "error": null,
+      "n_jobs": 10,
+      "recorded_at": "2026-10-21T08:21:52.677110+00:00",
+      "speedup": 3.094775773821795
+    }
+  ]
+}

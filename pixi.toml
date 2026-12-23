@@ -2,6 +2,8 @@
 name = "regression-pipeline-tuning"
 version = "0.1.0"
 channels = ["conda-forge"]
+# Required to build joblib and threadpoolctl from git in the conda-forge envs.
+preview = ["pixi-build"]
 platforms = [
   "linux-64",
   "linux-aarch64",
@@ -23,25 +25,58 @@ platforms = [
 [feature.gil.dependencies]
 python = ">=3.11,<3.14"
 ipython = "*"
+uv = "*"
 
 [feature.gil.tasks]
-custom-deps = "VIRTUAL_ENV=$PWD uv pip install $CUSTOM_DEPS"
+custom-deps = "uv pip install --system --python python $CUSTOM_DEPS"
 
 [feature.freethreading.dependencies]
-python-freethreading = ">=3.14,<3.15"
+# Not ">=3.14,<3.15": that range matches the 3.15 release candidates.
+python-freethreading = "3.14.*"
 ipython = "*"
+uv = "*"
 
 [feature.freethreading.tasks]
-custom-deps = "VIRTUAL_ENV=$PWD uv pip install $CUSTOM_DEPS"
+custom-deps = "uv pip install --system --python python $CUSTOM_DEPS"
+
+# ---------------------------------------------------------------------------
+# Development versions of joblib and threadpoolctl, used in all environments:
+# - joblib: https://github.com/joblib/joblib/pull/1871
+# - threadpoolctl: development branch (named "master" upstream)
+#
+# The conda-forge environments build them as conda source packages, because PyPI
+# requirements cannot override the versions pinned by the conda solve.
+# ---------------------------------------------------------------------------
+[feature.git-pypi-deps.pypi-dependencies]
+joblib = { git = "https://github.com/itamarst/joblib.git", branch = "combined-over-saturation-prevention" }
+threadpoolctl = { git = "https://github.com/joblib/threadpoolctl.git", branch = "master" }
+
+[feature.git-conda-deps.dependencies.joblib]
+git = "https://github.com/itamarst/joblib.git"
+branch = "combined-over-saturation-prevention"
+
+[feature.git-conda-deps.dependencies.joblib.package]
+version = "1.7.dev0"
+build = { backend = { name = "pixi-build-python", version = "*" } }
+host-dependencies = { setuptools = ">=77.0.3" }
+run-dependencies = { cloudpickle = ">=3.0", threadpoolctl = ">=3.7" }
+
+[feature.git-conda-deps.dependencies.threadpoolctl]
+git = "https://github.com/joblib/threadpoolctl.git"
+branch = "master"
+
+[feature.git-conda-deps.dependencies.threadpoolctl.package]
+version = "3.9.0.dev0"
+build = { backend = { name = "pixi-build-python", version = "*" } }
+host-dependencies = { flit-core = ">=3.2,<5" }
 
 # ---------------------------------------------------------------------------
 # PyPI-only environment: scientific stack from PyPI.
 # ---------------------------------------------------------------------------
 [feature.pypi-deps.pypi-dependencies]
-joblib = "*"
 numpy = "*"
 pandas = "*"
-scikit-learn = ">=1.8"
+scikit-learn = ">=1.10.0"
 
 [feature.pypi-gil.tasks]
 pypi-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
@@ -57,11 +92,10 @@ pypi-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend
 # conda-forge environments with selectable BLAS/LAPACK implementations.
 # ---------------------------------------------------------------------------
 [feature.openblas-pthreads-deps.dependencies]
-libopenblas = { version = "*", build = "*pthreads*" }
+libopenblas = { version = "==0.3.34", build = "*pthreads*" }
 numpy = "*"
 scipy = "*"
-scikit-learn = "*"
-joblib = "*"
+scikit-learn = ">=1.10.0"
 pandas = "*"
 
 [feature.openblas-pthreads-gil.tasks]
@@ -73,11 +107,10 @@ openblas-pthreads-freethreading-threading = "python regression_pipeline_tuning.p
 openblas-pthreads-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
 
 [feature.openblas-openmp-deps.dependencies]
-libopenblas = { version = "*", build = "*openmp*" }
+libopenblas = { version = "==0.3.34", build = "*openmp*" }
 numpy = "*"
 scipy = "*"
-scikit-learn = "*"
-joblib = "*"
+scikit-learn = ">=1.10.0"
 pandas = "*"
 
 [feature.openblas-openmp-gil.tasks]
@@ -96,8 +129,7 @@ libblas = { version = "*", build = "*newaccelerate*" }
 liblapack = { version = "*", build = "*newaccelerate*" }
 numpy = "*"
 scipy = "*"
-scikit-learn = "*"
-joblib = "*"
+scikit-learn = ">=1.10.0"
 pandas = "*"
 
 [feature.newaccelerate-gil.tasks]
@@ -117,8 +149,7 @@ liblapack = { version = "*", build = "*mkl*" }
 mkl = "*"
 numpy = "*"
 scipy = "*"
-scikit-learn = "*"
-joblib = "*"
+scikit-learn = ">=1.10.0"
 pandas = "*"
 
 [feature.mkl-gil.target.linux-64.tasks]
@@ -145,21 +176,50 @@ mkl-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend 
 mkl-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
 mkl-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
 
+# Same packages as the mkl environments, but with the TBB threading layer instead
+# of the default Intel OpenMP one. Linux only.
+[feature.mkl-tbb-deps]
+platforms = ["linux-64"]
+
+[feature.mkl-tbb-deps.dependencies]
+libblas = { version = "*", build = "*mkl*" }
+liblapack = { version = "*", build = "*mkl*" }
+mkl = "*"
+tbb = "*"
+numpy = "*"
+scipy = "*"
+scikit-learn = ">=1.10.0"
+pandas = "*"
+
+[feature.mkl-tbb-deps.activation.env]
+MKL_THREADING_LAYER = "TBB"
+
+[feature.mkl-tbb-gil.tasks]
+mkl-tbb-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
+mkl-tbb-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
+
+[feature.mkl-tbb-ft.tasks]
+mkl-tbb-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
+mkl-tbb-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
+
 [environments]
-pypi-gil = { features = ["pypi-deps", "gil", "pypi-gil"], no-default-feature = true, solve-group = "pypi-gil" }
-pypi-freethreading = { features = ["pypi-deps", "freethreading", "pypi-ft"], no-default-feature = true }
+pypi-gil = { features = ["pypi-deps", "git-pypi-deps", "gil", "pypi-gil"], no-default-feature = true, solve-group = "pypi-gil" }
+pypi-freethreading = { features = ["pypi-deps", "git-pypi-deps", "freethreading", "pypi-ft"], no-default-feature = true }
 
-openblas-pthreads-gil = { features = ["openblas-pthreads-deps", "gil", "openblas-pthreads-gil"], no-default-feature = true, solve-group = "openblas-pthreads-gil" }
-openblas-pthreads-freethreading = { features = ["openblas-pthreads-deps", "freethreading", "openblas-pthreads-ft"], no-default-feature = true }
+openblas-pthreads-gil = { features = ["openblas-pthreads-deps", "git-conda-deps", "gil", "openblas-pthreads-gil"], no-default-feature = true, solve-group = "openblas-pthreads-gil" }
+openblas-pthreads-freethreading = { features = ["openblas-pthreads-deps", "git-conda-deps", "freethreading", "openblas-pthreads-ft"], no-default-feature = true }
 
-openblas-openmp-gil = { features = ["openblas-openmp-deps", "gil", "openblas-openmp-gil"], no-default-feature = true, solve-group = "openblas-openmp-gil" }
-openblas-openmp-freethreading = { features = ["openblas-openmp-deps", "freethreading", "openblas-openmp-ft"], no-default-feature = true }
+openblas-openmp-gil = { features = ["openblas-openmp-deps", "git-conda-deps", "gil", "openblas-openmp-gil"], no-default-feature = true, solve-group = "openblas-openmp-gil" }
+openblas-openmp-freethreading = { features = ["openblas-openmp-deps", "git-conda-deps", "freethreading", "openblas-openmp-ft"], no-default-feature = true }
 
-newaccelerate-gil = { features = ["newaccelerate-deps", "gil", "newaccelerate-gil"], no-default-feature = true, solve-group = "newaccelerate-gil" }
-newaccelerate-freethreading = { features = ["newaccelerate-deps", "freethreading", "newaccelerate-ft"], no-default-feature = true }
+newaccelerate-gil = { features = ["newaccelerate-deps", "git-conda-deps", "gil", "newaccelerate-gil"], no-default-feature = true, solve-group = "newaccelerate-gil" }
+newaccelerate-freethreading = { features = ["newaccelerate-deps", "git-conda-deps", "freethreading", "newaccelerate-ft"], no-default-feature = true }
 
-mkl-gil = { features = ["mkl-deps", "gil", "mkl-gil"], no-default-feature = true, solve-group = "mkl-gil" }
-mkl-freethreading = { features = ["mkl-deps", "freethreading", "mkl-ft"], no-default-feature = true }
+mkl-gil = { features = ["mkl-deps", "git-conda-deps", "gil", "mkl-gil"], no-default-feature = true, solve-group = "mkl-gil" }
+mkl-freethreading = { features = ["mkl-deps", "git-conda-deps", "freethreading", "mkl-ft"], no-default-feature = true }
+
+mkl-tbb-gil = { features = ["mkl-tbb-deps", "git-conda-deps", "gil", "mkl-tbb-gil"], no-default-feature = true, solve-group = "mkl-tbb-gil" }
+mkl-tbb-freethreading = { features = ["mkl-tbb-deps", "git-conda-deps", "freethreading", "mkl-tbb-ft"], no-default-feature = true }
 
 # ---------------------------------------------------------------------------
 # Run all benchmark tasks that are compatible with the host platform.
@@ -194,6 +254,13 @@ run-all-mkl = { depends-on = [
   "mkl-freethreading-loky",
 ] }
 
+run-all-mkl-tbb = { depends-on = [
+  "mkl-tbb-gil-threading",
+  "mkl-tbb-gil-loky",
+  "mkl-tbb-freethreading-threading",
+  "mkl-tbb-freethreading-loky",
+] }
+
 run-all = { depends-on = ["run-all-common"] }
 
 
@@ -216,7 +283,21 @@ run-all = { depends-on = ["run-all-common", "run-all-newaccelerate", "run-all-mk
 run-all = { depends-on = ["run-all-common", "run-all-newaccelerate"] }
 
 [target.linux-64.tasks]
-run-all = { depends-on = ["run-all-common", "run-all-mkl"] }
+run-all = { depends-on = ["run-all-common", "run-all-mkl", "run-all-mkl-tbb"] }
+
+# The mkl-tbb environments only exist on Linux.
+custom-deps-all = { depends-on = [
+  {task = "custom-deps", environment="pypi-gil"},
+  {task = "custom-deps", environment="pypi-freethreading"},
+  {task = "custom-deps", environment="openblas-pthreads-gil"},
+  {task = "custom-deps", environment="openblas-pthreads-freethreading"},
+  {task = "custom-deps", environment="openblas-openmp-gil"},
+  {task = "custom-deps", environment="openblas-openmp-freethreading"},
+  {task = "custom-deps", environment="mkl-gil"},
+  {task = "custom-deps", environment="mkl-freethreading"},
+  {task = "custom-deps", environment="mkl-tbb-gil"},
+  {task = "custom-deps", environment="mkl-tbb-freethreading"},
+] }
 
 [target.win-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-mkl"] }

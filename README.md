@@ -7,6 +7,7 @@ scikit-learn pipelines in various settings:
 - GIL Python vs free-threading Python
 - pypi packages vs conda-forge packages
 - OpenBLAS vs Accelerate vs MKL
+- Intel OpenMP vs TBB threading layer for MKL (Linux only)
 - pthreads OpenBLAS vs OpenMP OpenBLAS
 - Intel/Linux vs Apple M4/macOS
 - ...
@@ -15,7 +16,7 @@ scikit-learn pipelines in various settings:
 ## Run benchmarks
 
 ```
-pix run run-all
+pixi run run-all
 ```
 
 ## Analyze results
