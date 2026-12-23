@@ -34,7 +34,8 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results" / "hgb_pipeline_tuning
 BENCHMARK_SCRIPT = Path(__file__).name
 
 # Allstate Claims Severity: 188,318 rows, 14 numerical columns and 116 categorical
-# columns with cardinalities ranging from 2 to 326.
+# columns (loaded with the pandas categorical dtype) with cardinalities ranging from
+# 2 to 326.
 OPENML_DATA_ID = 42571
 # Large enough for OpenMP to speed up individual fits, small enough to keep the
 # full benchmark matrix tractable.
@@ -50,15 +51,6 @@ def load_data(n_samples):
     X, y = fetch_openml(data_id=OPENML_DATA_ID, as_frame=True, return_X_y=True)
     X = X.sample(n=n_samples, random_state=RANDOM_STATE)
     y = y.loc[X.index]
-    # Replace string categories by integers once and for all: otherwise sequential
-    # string processing in the encoders would dominate the duration of each fit.
-    categorical_columns = X.select_dtypes(["category", "string", "object"]).columns
-    X = X.assign(
-        **{
-            column: X[column].astype("category").cat.codes.astype("category")
-            for column in categorical_columns
-        }
-    )
     return X.reset_index(drop=True), np.log1p(y.to_numpy(dtype=np.float64))
 
 
@@ -109,10 +101,10 @@ def make_param_distributions():
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
+    # The multiprocessing backend is excluded because it can deadlock: it forks after
+    # the n_jobs=1 run has already started OpenMP threads in the main process.
     parser.add_argument(
-        "--joblib-backend",
-        default="loky",
-        choices=["loky", "threading", "multiprocessing"],
+        "--joblib-backend", default="loky", choices=["loky", "threading"]
     )
     parser.add_argument(
         "--no-capture-errors",
