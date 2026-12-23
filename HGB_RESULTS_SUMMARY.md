@@ -43,16 +43,16 @@ Runs: 8 total, 8 successful, 0 failed
 
 ### All runs
 
-| GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Peak speedup | Speedup @ max | Peak parallel efficiency | Max-core parallel efficiency | Slowdown @ max | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| no-gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 86.70s | 40.72s @ n_jobs=4 | 2.13x (40.72s @ n_jobs=4) | 2.13x (40.72s @ n_jobs=4) | 0.53 | 0.53 | 0.47x | [9910338d-e89a-4bdc-a046-88eafe0b31d8](results/hgb_pipeline_tuning/20261223T173357_9910338d-e89a-4bdc-a046-88eafe0b31d8.json) |
-| no-gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 87.06s | 40.32s @ n_jobs=4 | 2.16x (40.32s @ n_jobs=4) | 2.16x (40.32s @ n_jobs=4) | 0.54 | 0.54 | 0.46x | [b173882f-e2f2-4f37-b5a1-41b75ed2f883](results/hgb_pipeline_tuning/20261223T173042_b173882f-e2f2-4f37-b5a1-41b75ed2f883.json) |
-| gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 84.30s | 39.09s @ n_jobs=4 | 2.16x (39.09s @ n_jobs=4) | 2.16x (39.09s @ n_jobs=4) | 0.54 | 0.54 | 0.46x | [f4deeec9-9df5-4f89-8cca-44d9642d92a3](results/hgb_pipeline_tuning/20261223T172737_f4deeec9-9df5-4f89-8cca-44d9642d92a3.json) |
-| gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 84.25s | 70.52s @ n_jobs=4 | 1.19x (70.52s @ n_jobs=4) | 1.19x (70.52s @ n_jobs=4) | 0.30 | 0.30 | 0.84x | [913051a4-c6aa-454a-9788-e0066f057fcb](results/hgb_pipeline_tuning/20261223T172337_913051a4-c6aa-454a-9788-e0066f057fcb.json) |
-| no-gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 86.84s | 40.97s @ n_jobs=4 | 2.12x (40.97s @ n_jobs=4) | 2.12x (40.97s @ n_jobs=4) | 0.53 | 0.53 | 0.47x | [f7f16601-b029-4f75-8689-bce8bdc3a5dd](results/hgb_pipeline_tuning/20261223T172026_f7f16601-b029-4f75-8689-bce8bdc3a5dd.json) |
-| no-gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 86.59s | 40.14s @ n_jobs=4 | 2.16x (40.14s @ n_jobs=4) | 2.16x (40.14s @ n_jobs=4) | 0.54 | 0.54 | 0.46x | [861602c9-6d5e-44e4-8e2b-e63492894e2c](results/hgb_pipeline_tuning/20261223T171711_861602c9-6d5e-44e4-8e2b-e63492894e2c.json) |
-| gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 84.35s | 39.40s @ n_jobs=4 | 2.14x (39.40s @ n_jobs=4) | 2.14x (39.40s @ n_jobs=4) | 0.54 | 0.54 | 0.47x | [245e750e-c322-4df6-b1ae-d6dad6ec93cc](results/hgb_pipeline_tuning/20261223T171406_245e750e-c322-4df6-b1ae-d6dad6ec93cc.json) |
-| gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 84.74s | 69.91s @ n_jobs=4 | 1.21x (69.91s @ n_jobs=4) | 1.21x (69.91s @ n_jobs=4) | 0.30 | 0.30 | 0.83x | [307303b6-c17a-4b7a-b96c-87f5dc7ea559](results/hgb_pipeline_tuning/20261223T171005_307303b6-c17a-4b7a-b96c-87f5dc7ea559.json) |
+| GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| no-gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 86.70s | 58.63s (1.48x) | 40.72s (2.13x) | [9910338d-e89a-4bdc-a046-88eafe0b31d8](results/hgb_pipeline_tuning/20261223T173357_9910338d-e89a-4bdc-a046-88eafe0b31d8.json) |
+| no-gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 87.06s | 64.61s (1.35x) | 40.32s (2.16x) | [b173882f-e2f2-4f37-b5a1-41b75ed2f883](results/hgb_pipeline_tuning/20261223T173042_b173882f-e2f2-4f37-b5a1-41b75ed2f883.json) |
+| gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 84.30s | 56.13s (1.50x) | 39.09s (2.16x) | [f4deeec9-9df5-4f89-8cca-44d9642d92a3](results/hgb_pipeline_tuning/20261223T172737_f4deeec9-9df5-4f89-8cca-44d9642d92a3.json) |
+| gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 84.25s | 81.97s (1.03x) | 70.52s (1.19x) | [913051a4-c6aa-454a-9788-e0066f057fcb](results/hgb_pipeline_tuning/20261223T172337_913051a4-c6aa-454a-9788-e0066f057fcb.json) |
+| no-gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 86.84s | 58.18s (1.49x) | 40.97s (2.12x) | [f7f16601-b029-4f75-8689-bce8bdc3a5dd](results/hgb_pipeline_tuning/20261223T172026_f7f16601-b029-4f75-8689-bce8bdc3a5dd.json) |
+| no-gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 86.59s | 64.91s (1.33x) | 40.14s (2.16x) | [861602c9-6d5e-44e4-8e2b-e63492894e2c](results/hgb_pipeline_tuning/20261223T171711_861602c9-6d5e-44e4-8e2b-e63492894e2c.json) |
+| gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 84.35s | 56.53s (1.49x) | 39.40s (2.14x) | [245e750e-c322-4df6-b1ae-d6dad6ec93cc](results/hgb_pipeline_tuning/20261223T171406_245e750e-c322-4df6-b1ae-d6dad6ec93cc.json) |
+| gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 84.74s | 83.12s (1.02x) | 69.91s (1.21x) | [307303b6-c17a-4b7a-b96c-87f5dc7ea559](results/hgb_pipeline_tuning/20261223T171005_307303b6-c17a-4b7a-b96c-87f5dc7ea559.json) |
 
 ### GIL vs free-threading comparisons
 

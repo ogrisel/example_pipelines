@@ -754,33 +754,52 @@ def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
     return lines
 
 
+def fmt_timing_cell(
+    duration_s: float | None,
+    *,
+    n_jobs: int,
+    baseline_duration_s: float | None,
+) -> str:
+    if duration_s is None:
+        return "n/a"
+    if n_jobs == 1 or not baseline_duration_s:
+        return fmt_seconds(duration_s)
+    speedup = baseline_duration_s / duration_s
+    return f"{fmt_seconds(duration_s)} ({fmt_speedup(speedup)})"
+
+
 def report_full_results_table(
     runs: list[RunAnalysis],
     results_dir: Path,
 ) -> list[str]:
+    successful = [
+        run for run in sorted(runs, key=lambda item: item.sort_key) if not run.failed
+    ]
+    if not successful:
+        return []
+
+    n_jobs_values = sorted(
+        {n_jobs for run in successful for n_jobs, _ in run.timing_points}
+    )
+
     rows: list[list[str]] = []
-    for run in sorted(runs, key=lambda item: item.sort_key):
-        if run.failed:
-            continue
+    for run in successful:
+        timings_by_n_jobs = dict(run.timing_points)
         rows.append(
             [
                 *run_config_columns(run),
                 fmt_blas(run.blas),
-                fmt_seconds(run.baseline_duration_s),
-                fmt_duration_at_n_jobs(run.best_duration_s, run.best_n_jobs),
-                f"{fmt_speedup(run.peak_speedup)} "
-                f"({fmt_duration_at_n_jobs(run.peak_duration_s, run.peak_speedup_n_jobs)})",
-                f"{fmt_speedup(run.speedup_at_max_n_jobs)} "
-                f"({fmt_duration_at_n_jobs(run.max_duration_s, run.max_n_jobs)})",
-                fmt_ratio(run.parallel_efficiency_at_peak),
-                fmt_ratio(run.parallel_efficiency_at_max),
-                f"{fmt_ratio(run.slowdown_at_max)}x",
+                *[
+                    fmt_timing_cell(
+                        timings_by_n_jobs.get(n_jobs),
+                        n_jobs=n_jobs,
+                        baseline_duration_s=run.baseline_duration_s,
+                    )
+                    for n_jobs in n_jobs_values
+                ],
                 run_reference(run, results_dir),
             ]
         )
-
-    if not rows:
-        return []
 
     return [
         "### All runs",
@@ -789,13 +808,7 @@ def report_full_results_table(
             [
                 *RUN_CONFIG_HEADERS,
                 "BLAS",
-                "Baseline",
-                "Best",
-                "Peak speedup",
-                "Speedup @ max",
-                "Peak parallel efficiency",
-                "Max-core parallel efficiency",
-                "Slowdown @ max",
+                *[f"`n_jobs={n_jobs}`" for n_jobs in n_jobs_values],
                 "Run",
             ],
             rows,
