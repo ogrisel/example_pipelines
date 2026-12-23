@@ -75,7 +75,6 @@ host-dependencies = { flit-core = ">=3.2,<5" }
 # ---------------------------------------------------------------------------
 [feature.pypi-deps.pypi-dependencies]
 numpy = "*"
-optuna = "*"
 pandas = "*"
 skrub = ">=0.12"
 scikit-learn = ">=1.10.0"
@@ -104,7 +103,6 @@ libopenblas = { version = "==0.3.34", build = "*pthreads*" }
 numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
-optuna = "*"
 pandas = "*"
 skrub = ">=0.12"
 
@@ -125,7 +123,6 @@ libopenblas = { version = "==0.3.34", build = "*openmp*" }
 numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
-optuna = "*"
 pandas = "*"
 skrub = ">=0.12"
 
@@ -150,7 +147,6 @@ liblapack = { version = "*", build = "*newaccelerate*" }
 numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
-optuna = "*"
 pandas = "*"
 skrub = ">=0.12"
 
@@ -176,7 +172,6 @@ mkl = "*"
 numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
-optuna = "*"
 pandas = "*"
 skrub = ">=0.12"
 
@@ -229,7 +224,6 @@ tbb = "*"
 numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
-optuna = "*"
 pandas = "*"
 skrub = ">=0.12"
 

@@ -1,9 +1,9 @@
 """Tune an OpenMP-heavy pipeline on mixed categorical and numerical data.
 
-Each Optuna trial cross-validates a `HistGradientBoostingRegressor`, which spawns
-its own OpenMP threads. The trials themselves run in parallel with the selected
-joblib backend, so this measures how nested OpenMP parallelism behaves under
-Python-level threads or processes.
+Each `RandomizedSearchCV` fit cross-validates a `HistGradientBoostingRegressor`,
+which spawns its own OpenMP threads. The CV fits themselves run in parallel with
+the selected joblib backend, so this measures how nested OpenMP parallelism
+behaves under Python-level threads or processes.
 """
 
 # %%
@@ -15,15 +15,14 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-import optuna
 import sklearn
-import skrub
-from optuna.samplers import BaseSampler
-from skrub import selectors as s
+from scipy.stats import loguniform
 from sklearn.datasets import fetch_openml
 from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.model_selection import KFold, ShuffleSplit
+from sklearn.model_selection import KFold, RandomizedSearchCV, ShuffleSplit
+from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import TargetEncoder
+from skrub import TableVectorizer
 
 from benchmark_utils import (
     create_run_record,
@@ -47,32 +46,6 @@ MAX_NATIVE_CARDINALITY = 255
 RANDOM_STATE = 42
 
 
-class PerTrialRandomSampler(BaseSampler):
-    """Random sampler whose suggestions only depend on the trial number.
-
-    The cost of a trial depends on its hyperparameters. Adaptive samplers such as
-    TPE, and the reseeding skrub does in worker processes, would make each value of
-    `n_jobs` and each backend evaluate different candidates, so that their
-    durations could not be compared.
-    """
-
-    def __init__(self, seed):
-        self.seed = seed
-
-    def infer_relative_search_space(self, study, trial):
-        return {}
-
-    def sample_relative(self, study, trial, search_space):
-        return {}
-
-    def sample_independent(self, study, trial, param_name, param_distribution):
-        entropy = [self.seed, trial.number, *param_name.encode()]
-        seed = int(np.random.SeedSequence(entropy).generate_state(1)[0])
-        return optuna.samplers.RandomSampler(seed=seed).sample_independent(
-            study, trial, param_name, param_distribution
-        )
-
-
 def load_data(n_samples):
     X, y = fetch_openml(data_id=OPENML_DATA_ID, as_frame=True, return_X_y=True)
     X = X.sample(n=n_samples, random_state=RANDOM_STATE)
@@ -89,59 +62,57 @@ def load_data(n_samples):
     return X.reset_index(drop=True), np.log1p(y.to_numpy(dtype=np.float64))
 
 
-def make_pipeline(X, y):
-    X = skrub.X(X)
-    y = skrub.y(y)
-
-    def encode(cols):
-        """Target encode `cols` and leave the other categories to the regressor."""
-        target_encoder = TargetEncoder(
-            target_type="continuous",
-            cv=KFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE),
-        )
-        return X.skb.apply(target_encoder, cols=cols, y=y)
-
-    def encode_from_cardinality(threshold):
-        return encode(s.categorical() - s.cardinality_below(threshold))
-
-    features = skrub.choose_from(
-        {
-            "target_encoding": encode(s.categorical()),
-            # Columns above the limit of the regressor still have to be encoded.
-            "native": encode_from_cardinality(MAX_NATIVE_CARDINALITY + 1),
-            "mixed": skrub.choose_from(
-                {
-                    str(threshold): encode_from_cardinality(threshold)
-                    for threshold in (3, 5, 10, 20, 50, 100)
-                },
-                name="target_encoding_min_cardinality",
-            ).as_data_op(),
-        },
-        name="categorical_strategy",
-    ).as_data_op()
-
+def make_hgb_pipeline():
+    target_encoder = TargetEncoder(
+        target_type="continuous",
+        cv=KFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE),
+    )
+    # Columns with fewer than `cardinality_threshold` unique values are passed
+    # through as pandas categories for native HGB support; higher-cardinality
+    # columns are target encoded.
+    preprocessor = TableVectorizer(
+        cardinality_threshold=40,
+        low_cardinality="passthrough",
+        high_cardinality=target_encoder,
+    )
     regressor = HistGradientBoostingRegressor(
         categorical_features="from_dtype",
         max_iter=100,
         # Early stopping would make the duration of the fits less predictable.
         early_stopping=False,
-        learning_rate=skrub.choose_float(0.02, 0.3, log=True, name="learning_rate"),
-        max_leaf_nodes=skrub.choose_from([15, 31, 63], name="max_leaf_nodes"),
-        min_samples_leaf=skrub.choose_int(5, 200, log=True, name="min_samples_leaf"),
-        l2_regularization=skrub.choose_float(
-            1e-3, 1e2, log=True, name="l2_regularization"
-        ),
         random_state=RANDOM_STATE,
     )
-    return features.skb.apply(regressor, y=y)
+    return make_pipeline(preprocessor, regressor)
+
+
+def make_param_distributions():
+    return {
+        # 1 -> all categorical columns target encoded;
+        # MAX_NATIVE_CARDINALITY + 1 -> native HGB support (except >255);
+        # intermediate values -> mix of both.
+        "tablevectorizer__cardinality_threshold": [
+            1,
+            3,
+            5,
+            10,
+            20,
+            50,
+            100,
+            MAX_NATIVE_CARDINALITY + 1,
+        ],
+        "histgradientboostingregressor__learning_rate": loguniform(0.02, 0.3),
+        "histgradientboostingregressor__max_leaf_nodes": [15, 31, 63],
+        "histgradientboostingregressor__min_samples_leaf": [5, 10, 20, 50, 100, 200],
+        "histgradientboostingregressor__l2_regularization": loguniform(1e-3, 1e2),
+    }
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    # The multiprocessing backend cannot pickle the local function that skrub
-    # dispatches to the workers.
     parser.add_argument(
-        "--joblib-backend", default="loky", choices=["loky", "threading"]
+        "--joblib-backend",
+        default="loky",
+        choices=["loky", "threading", "multiprocessing"],
     )
     parser.add_argument(
         "--no-capture-errors",
@@ -156,30 +127,27 @@ def main():
     warnings.filterwarnings(
         "ignore", category=UserWarning, message=".*A worker stopped.*"
     )
-    # skrub runs trials with Optuna's own thread pool if this backend is based on
-    # threads, and with `joblib.Parallel` otherwise.
     joblib.parallel_config(backend=args.joblib_backend)
     print(f"Joblib backend: {args.joblib_backend}")
     sklearn.show_versions()
 
     X, y = load_data(N_SAMPLES)
-    pipeline = make_pipeline(X, y)
-    print(pipeline.skb.describe_param_grid())
+    pipeline = make_hgb_pipeline()
+    param_distributions = make_param_distributions()
     cv = ShuffleSplit(n_splits=3, test_size=0.2, random_state=RANDOM_STATE)
 
     def fit_search(n_jobs):
-        search = pipeline.skb.make_randomized_search(
-            backend="optuna",
-            sampler=PerTrialRandomSampler(RANDOM_STATE),
+        hp_search = RandomizedSearchCV(
+            pipeline,
+            param_distributions,
             n_iter=N_ITER,
             cv=cv,
             n_jobs=int(n_jobs),
             scoring="r2",
             error_score="raise",
+            random_state=RANDOM_STATE,
         )
-        search.fit(pipeline.skb.get_data())
-        print(search.results_.head(3).to_string())
-        return search.best_score_
+        return hp_search.fit(X, y).best_score_
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     run_id = uuid.uuid4()
@@ -197,7 +165,7 @@ def main():
         cv=cv,
         openml_data_id=OPENML_DATA_ID,
         results_file=results_path.name,
-        extra_packages=("skrub", "optuna"),
+        extra_packages=("skrub",),
     )
     run_record["benchmark"]["n_samples"] = N_SAMPLES
 

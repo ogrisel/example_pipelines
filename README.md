@@ -17,10 +17,11 @@ scikit-learn pipelines in various settings:
 
 - `regression_pipeline_tuning.py`: BLAS-heavy pipeline (`Nystroem` + `RidgeCV`)
   tuned with `RandomizedSearchCV`.
-- `hgb_pipeline_tuning.py`: OpenMP-heavy pipeline (`HistGradientBoostingRegressor`)
-  tuned with Optuna via skrub. The dataset has numerical and categorical columns
-  with 2 to 326 categories, and the search chooses between target encoding, native
-  categorical support, or a mix of both based on a cardinality threshold.
+- `hgb_pipeline_tuning.py`: OpenMP-heavy pipeline (`skrub.TableVectorizer` +
+  `HistGradientBoostingRegressor`) tuned with `RandomizedSearchCV`. The dataset
+  has numerical and categorical columns with 2 to 326 categories, and the search
+  varies `cardinality_threshold` to choose between target encoding, native
+  categorical support, or a mix of both.
 
 ## Run benchmarks
 
