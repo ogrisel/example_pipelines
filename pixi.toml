@@ -124,19 +124,14 @@ numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
 pandas = "*"
-skrub = ">=0.12"
 
 [feature.openblas-openmp-gil.tasks]
 openblas-openmp-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-openblas-openmp-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 openblas-openmp-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-openblas-openmp-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.openblas-openmp-ft.tasks]
 openblas-openmp-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-openblas-openmp-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 openblas-openmp-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-openblas-openmp-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.newaccelerate-deps]
 platforms = ["osx-64-macos-13-3", "osx-arm64-macos-14-0"]
@@ -148,19 +143,14 @@ numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
 pandas = "*"
-skrub = ">=0.12"
 
 [feature.newaccelerate-gil.tasks]
 newaccelerate-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-newaccelerate-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 newaccelerate-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-newaccelerate-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.newaccelerate-ft.tasks]
 newaccelerate-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-newaccelerate-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 newaccelerate-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-newaccelerate-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-deps]
 platforms = ["linux-64", "osx-64-macos-13-3", "win-64"]
@@ -173,43 +163,30 @@ numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
 pandas = "*"
-skrub = ">=0.12"
 
 [feature.mkl-gil.target.linux-64.tasks]
 mkl-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-gil.target.osx-64.tasks]
 mkl-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-gil.target.win-64.tasks]
 mkl-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-ft.target.linux-64.tasks]
 mkl-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-ft.target.osx-64.tasks]
 mkl-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-ft.target.win-64.tasks]
 mkl-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 # Same packages as the mkl environments, but with the TBB threading layer instead
 # of the default Intel OpenMP one. Linux only.
@@ -225,22 +202,17 @@ numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
 pandas = "*"
-skrub = ">=0.12"
 
 [feature.mkl-tbb-deps.activation.env]
 MKL_THREADING_LAYER = "TBB"
 
 [feature.mkl-tbb-gil.tasks]
 mkl-tbb-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-tbb-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-tbb-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-tbb-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.mkl-tbb-ft.tasks]
 mkl-tbb-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
-mkl-tbb-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 mkl-tbb-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
-mkl-tbb-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [environments]
 pypi-gil = { features = ["pypi-deps", "git-pypi-deps", "gil", "pypi-gil"], no-default-feature = true, solve-group = "pypi-gil" }
@@ -280,33 +252,11 @@ run-all-common = { depends-on = [
   "openblas-openmp-freethreading-loky",
 ] }
 
-run-all-hgb-common = { depends-on = [
-  "pypi-gil-hgb-threading",
-  "pypi-gil-hgb-loky",
-  "pypi-freethreading-hgb-threading",
-  "pypi-freethreading-hgb-loky",
-  "openblas-pthreads-gil-hgb-threading",
-  "openblas-pthreads-gil-hgb-loky",
-  "openblas-pthreads-freethreading-hgb-threading",
-  "openblas-pthreads-freethreading-hgb-loky",
-  "openblas-openmp-gil-hgb-threading",
-  "openblas-openmp-gil-hgb-loky",
-  "openblas-openmp-freethreading-hgb-threading",
-  "openblas-openmp-freethreading-hgb-loky",
-] }
-
 run-all-newaccelerate = { depends-on = [
   "newaccelerate-gil-threading",
   "newaccelerate-gil-loky",
   "newaccelerate-freethreading-threading",
   "newaccelerate-freethreading-loky",
-] }
-
-run-all-hgb-newaccelerate = { depends-on = [
-  "newaccelerate-gil-hgb-threading",
-  "newaccelerate-gil-hgb-loky",
-  "newaccelerate-freethreading-hgb-threading",
-  "newaccelerate-freethreading-hgb-loky",
 ] }
 
 run-all-mkl = { depends-on = [
@@ -316,13 +266,6 @@ run-all-mkl = { depends-on = [
   "mkl-freethreading-loky",
 ] }
 
-run-all-hgb-mkl = { depends-on = [
-  "mkl-gil-hgb-threading",
-  "mkl-gil-hgb-loky",
-  "mkl-freethreading-hgb-threading",
-  "mkl-freethreading-hgb-loky",
-] }
-
 run-all-mkl-tbb = { depends-on = [
   "mkl-tbb-gil-threading",
   "mkl-tbb-gil-loky",
@@ -330,15 +273,18 @@ run-all-mkl-tbb = { depends-on = [
   "mkl-tbb-freethreading-loky",
 ] }
 
-run-all-hgb-mkl-tbb = { depends-on = [
-  "mkl-tbb-gil-hgb-threading",
-  "mkl-tbb-gil-hgb-loky",
-  "mkl-tbb-freethreading-hgb-threading",
-  "mkl-tbb-freethreading-hgb-loky",
-] }
-
 run-all = { depends-on = ["run-all-common"] }
-run-all-hgb = { depends-on = ["run-all-hgb-common"] }
+
+run-all-hgb = { depends-on = [
+  "pypi-gil-hgb-threading",
+  "pypi-gil-hgb-loky",
+  "pypi-freethreading-hgb-threading",
+  "pypi-freethreading-hgb-loky",
+  "openblas-pthreads-gil-hgb-threading",
+  "openblas-pthreads-gil-hgb-loky",
+  "openblas-pthreads-freethreading-hgb-threading",
+  "openblas-pthreads-freethreading-hgb-loky",
+] }
 
 
 [tasks.custom-deps-all]
@@ -355,15 +301,12 @@ depends-on = [
 
 [target.osx-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-newaccelerate", "run-all-mkl"] }
-run-all-hgb = { depends-on = ["run-all-hgb-common", "run-all-hgb-newaccelerate", "run-all-hgb-mkl"] }
 
 [target.osx-arm64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-newaccelerate"] }
-run-all-hgb = { depends-on = ["run-all-hgb-common", "run-all-hgb-newaccelerate"] }
 
 [target.linux-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-mkl", "run-all-mkl-tbb"] }
-run-all-hgb = { depends-on = ["run-all-hgb-common", "run-all-hgb-mkl", "run-all-hgb-mkl-tbb"] }
 
 # The mkl-tbb environments only exist on Linux.
 custom-deps-all = { depends-on = [
@@ -381,4 +324,3 @@ custom-deps-all = { depends-on = [
 
 [target.win-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-mkl"] }
-run-all-hgb = { depends-on = ["run-all-hgb-common", "run-all-hgb-mkl"] }
