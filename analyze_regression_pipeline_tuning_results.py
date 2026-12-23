@@ -773,6 +773,28 @@ def fmt_timing_cell(
     return f"{fmt_seconds(duration_s)} ({fmt_speedup(speedup)})"
 
 
+def successful_n_jobs_values(runs: list[RunAnalysis]) -> list[int]:
+    return sorted(
+        {n_jobs for run in runs if not run.failed for n_jobs, _ in run.timing_points}
+    )
+
+
+def timing_headers(n_jobs_values: list[int]) -> list[str]:
+    return [f"`n_jobs={n_jobs}`" for n_jobs in n_jobs_values]
+
+
+def timing_columns(run: RunAnalysis, n_jobs_values: list[int]) -> list[str]:
+    timings_by_n_jobs = dict(run.timing_points)
+    return [
+        fmt_timing_cell(
+            timings_by_n_jobs.get(n_jobs),
+            n_jobs=n_jobs,
+            baseline_duration_s=run.baseline_duration_s,
+        )
+        for n_jobs in n_jobs_values
+    ]
+
+
 def report_full_results_table(
     runs: list[RunAnalysis],
     results_dir: Path,
@@ -783,28 +805,16 @@ def report_full_results_table(
     if not successful:
         return []
 
-    n_jobs_values = sorted(
-        {n_jobs for run in successful for n_jobs, _ in run.timing_points}
-    )
-
-    rows: list[list[str]] = []
-    for run in successful:
-        timings_by_n_jobs = dict(run.timing_points)
-        rows.append(
-            [
-                *run_config_columns(run),
-                fmt_blas(run.blas),
-                *[
-                    fmt_timing_cell(
-                        timings_by_n_jobs.get(n_jobs),
-                        n_jobs=n_jobs,
-                        baseline_duration_s=run.baseline_duration_s,
-                    )
-                    for n_jobs in n_jobs_values
-                ],
-                run_reference(run, results_dir),
-            ]
-        )
+    n_jobs_values = successful_n_jobs_values(successful)
+    rows = [
+        [
+            *run_config_columns(run),
+            fmt_blas(run.blas),
+            *timing_columns(run, n_jobs_values),
+            run_reference(run, results_dir),
+        ]
+        for run in successful
+    ]
 
     return [
         "#### All runs",
@@ -813,7 +823,7 @@ def report_full_results_table(
             [
                 *RUN_CONFIG_HEADERS,
                 "BLAS",
-                *[f"`n_jobs={n_jobs}`" for n_jobs in n_jobs_values],
+                *timing_headers(n_jobs_values),
                 "Run",
             ],
             rows,
@@ -874,13 +884,13 @@ def absolute_speed_row(
     rank: int,
     run: RunAnalysis,
     results_dir: Path,
+    n_jobs_values: list[int],
 ) -> list[str]:
     return [
         f"#{rank}",
         *run_config_columns(run),
         fmt_blas(run.blas),
-        fmt_seconds(run.baseline_duration_s),
-        fmt_duration_at_n_jobs(run.best_duration_s, run.best_n_jobs),
+        *timing_columns(run, n_jobs_values),
         run_reference(run, results_dir),
     ]
 
@@ -889,6 +899,7 @@ def scalability_row(
     rank: int,
     run: RunAnalysis,
     results_dir: Path,
+    n_jobs_values: list[int],
 ) -> list[str]:
     return [
         f"#{rank}",
@@ -897,8 +908,7 @@ def scalability_row(
         fmt_speedup(run.peak_speedup),
         fmt_ratio(run.parallel_efficiency_at_peak),
         fmt_duration_at_n_jobs(run.peak_duration_s, run.peak_speedup_n_jobs),
-        fmt_seconds(run.baseline_duration_s),
-        fmt_duration_at_n_jobs(run.best_duration_s, run.best_n_jobs),
+        *timing_columns(run, n_jobs_values),
         run_reference(run, results_dir),
     ]
 
@@ -917,13 +927,17 @@ def slowest_timing_row(
     ]
 
 
-def problematic_row(rank: int, run: RunAnalysis, results_dir: Path) -> list[str]:
+def problematic_row(
+    rank: int,
+    run: RunAnalysis,
+    results_dir: Path,
+    n_jobs_values: list[int],
+) -> list[str]:
     return [
         f"#{rank}",
         *run_config_columns(run),
         fmt_blas(run.blas),
-        fmt_seconds(run.baseline_duration_s),
-        fmt_duration_at_n_jobs(run.best_duration_s, run.best_n_jobs),
+        *timing_columns(run, n_jobs_values),
         f"{fmt_speedup(run.peak_speedup)} "
         f"({fmt_duration_at_n_jobs(run.peak_duration_s, run.peak_speedup_n_jobs)})",
         f"{fmt_speedup(run.speedup_at_max_n_jobs)} "
@@ -975,8 +989,10 @@ def report_hardware(
         lines.append("")
         return lines
 
+    n_jobs_values = successful_n_jobs_values(successful)
+
     absolute_rows = [
-        absolute_speed_row(rank, run, results_dir)
+        absolute_speed_row(rank, run, results_dir, n_jobs_values)
         for rank, run in enumerate(
             top_runs(
                 successful,
@@ -992,7 +1008,7 @@ def report_hardware(
     ]
 
     scalability_rows = [
-        scalability_row(rank, run, results_dir)
+        scalability_row(rank, run, results_dir, n_jobs_values)
         for rank, run in enumerate(
             top_runs(
                 successful,
@@ -1004,7 +1020,7 @@ def report_hardware(
     ]
 
     problematic_rows = [
-        problematic_row(rank, run, results_dir)
+        problematic_row(rank, run, results_dir, n_jobs_values)
         for rank, run in enumerate(
             sorted(successful, key=problematic_sort_key)[:TOP_N],
             start=1,
@@ -1016,7 +1032,13 @@ def report_hardware(
             "#### Most efficient (absolute speed)",
             "",
             md_table(
-                ["Rank", *RUN_CONFIG_HEADERS, "BLAS", "Baseline", "Best", "Run"],
+                [
+                    "Rank",
+                    *RUN_CONFIG_HEADERS,
+                    "BLAS",
+                    *timing_headers(n_jobs_values),
+                    "Run",
+                ],
                 absolute_rows,
             ),
             "",
@@ -1037,8 +1059,7 @@ def report_hardware(
                     "Speedup",
                     "Parallel efficiency",
                     "Duration",
-                    "Baseline",
-                    "Best",
+                    *timing_headers(n_jobs_values),
                     "Run",
                 ],
                 scalability_rows,
@@ -1055,8 +1076,7 @@ def report_hardware(
                     "Rank",
                     *RUN_CONFIG_HEADERS,
                     "BLAS",
-                    "Baseline",
-                    "Best",
+                    *timing_headers(n_jobs_values),
                     "Peak speedup",
                     "Speedup @ max",
                     "Slowdown @ max",

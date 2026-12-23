@@ -10,11 +10,11 @@ Runs: 16 total, 16 successful, 0 failed
 
 #### Most efficient (absolute speed)
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | no-gil | conda-forge | threading | Accelerate | 5.48s | 1.83s @ n_jobs=10 | [25a60178-1f56-43c7-b541-67a6d334d710](results/regression_pipeline_tuning/20261021T102328_25a60178-1f56-43c7-b541-67a6d334d710.json) |
-| #2 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, openmp) | 7.24s | 2.34s @ n_jobs=10 | [99d97bcf-92ac-4262-8cb9-6c54272683e1](results/regression_pipeline_tuning/20261021T102136_99d97bcf-92ac-4262-8cb9-6c54272683e1.json) |
-| #3 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, pthreads) | 14.53s | 2.55s @ n_jobs=10 | [638a1899-8dd9-4a78-b2d9-ac3b69038961](results/regression_pipeline_tuning/20261021T102237_638a1899-8dd9-4a78-b2d9-ac3b69038961.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=10` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | no-gil | conda-forge | threading | Accelerate | 5.48s | 3.13s (1.75x) | 2.22s (2.47x) | n/a | 1.83s (2.99x) | [25a60178-1f56-43c7-b541-67a6d334d710](results/regression_pipeline_tuning/20261021T102328_25a60178-1f56-43c7-b541-67a6d334d710.json) |
+| #2 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, openmp) | 7.24s | 4.32s (1.68x) | 4.10s (1.76x) | n/a | 2.34s (3.09x) | [99d97bcf-92ac-4262-8cb9-6c54272683e1](results/regression_pipeline_tuning/20261021T102136_99d97bcf-92ac-4262-8cb9-6c54272683e1.json) |
+| #3 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, pthreads) | 14.53s | 7.65s (1.90x) | 4.46s (3.26x) | n/a | 2.55s (5.70x) | [638a1899-8dd9-4a78-b2d9-ac3b69038961](results/regression_pipeline_tuning/20261021T102237_638a1899-8dd9-4a78-b2d9-ac3b69038961.json) |
 
 #### Slowest (absolute duration at any n_jobs)
 
@@ -26,19 +26,19 @@ Runs: 16 total, 16 successful, 0 failed
 
 #### Best scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, pthreads) | 5.70x | 0.57 | 2.55s @ n_jobs=10 | 14.53s | 2.55s @ n_jobs=10 | [638a1899-8dd9-4a78-b2d9-ac3b69038961](results/regression_pipeline_tuning/20261021T102237_638a1899-8dd9-4a78-b2d9-ac3b69038961.json) |
-| #2 | no-gil | conda-forge | loky | OpenBLAS (VORTEX, pthreads) | 3.42x | 0.34 | 3.62s @ n_jobs=10 | 12.37s | 3.62s @ n_jobs=10 | [f2fa0952-7924-43d2-8824-bfbbb8850294](results/regression_pipeline_tuning/20261021T102203_f2fa0952-7924-43d2-8824-bfbbb8850294.json) |
-| #3 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, openmp) | 3.09x | 0.31 | 2.34s @ n_jobs=10 | 7.24s | 2.34s @ n_jobs=10 | [99d97bcf-92ac-4262-8cb9-6c54272683e1](results/regression_pipeline_tuning/20261021T102136_99d97bcf-92ac-4262-8cb9-6c54272683e1.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=10` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, pthreads) | 5.70x | 0.57 | 2.55s @ n_jobs=10 | 14.53s | 7.65s (1.90x) | 4.46s (3.26x) | n/a | 2.55s (5.70x) | [638a1899-8dd9-4a78-b2d9-ac3b69038961](results/regression_pipeline_tuning/20261021T102237_638a1899-8dd9-4a78-b2d9-ac3b69038961.json) |
+| #2 | no-gil | conda-forge | loky | OpenBLAS (VORTEX, pthreads) | 3.42x | 0.34 | 3.62s @ n_jobs=10 | 12.37s | 9.17s (1.35x) | 6.09s (2.03x) | n/a | 3.62s (3.42x) | [f2fa0952-7924-43d2-8824-bfbbb8850294](results/regression_pipeline_tuning/20261021T102203_f2fa0952-7924-43d2-8824-bfbbb8850294.json) |
+| #3 | no-gil | conda-forge | threading | OpenBLAS (VORTEX, openmp) | 3.09x | 0.31 | 2.34s @ n_jobs=10 | 7.24s | 4.32s (1.68x) | 4.10s (1.76x) | n/a | 2.34s (3.09x) | [99d97bcf-92ac-4262-8cb9-6c54272683e1](results/regression_pipeline_tuning/20261021T102136_99d97bcf-92ac-4262-8cb9-6c54272683e1.json) |
 
 #### Worst scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | gil | conda-forge | threading | OpenBLAS (VORTEX, pthreads) | 22.93s | 22.93s @ n_jobs=1 | 1.00x (22.93s @ n_jobs=1) | 0.56x (41.15s @ n_jobs=8) | 1.79x | 0.07 | [bd0e6682-7b00-4263-a8e7-18e1f7ff7ce5](results/regression_pipeline_tuning/20260630T163317_bd0e6682-7b00-4263-a8e7-18e1f7ff7ce5.json) |
-| #2 | no-gil | pypi | threading | Accelerate | 7.11s | 4.70s @ n_jobs=4 | 1.51x (4.70s @ n_jobs=4) | 0.89x (8.02s @ n_jobs=8) | 1.13x | 0.11 | [31c0ff23-f0ce-4da9-9470-f28f5e26cef5](results/regression_pipeline_tuning/20260630T163223_31c0ff23-f0ce-4da9-9470-f28f5e26cef5.json) |
-| #3 | gil | pypi | threading | Accelerate | 6.57s | 6.08s @ n_jobs=2 | 1.08x (6.08s @ n_jobs=2) | 0.94x (6.98s @ n_jobs=8) | 1.06x | 0.12 | [5a3dda15-7e5e-4b77-a544-ea40d8eace95](results/regression_pipeline_tuning/20260630T163131_5a3dda15-7e5e-4b77-a544-ea40d8eace95.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=10` | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | gil | conda-forge | threading | OpenBLAS (VORTEX, pthreads) | 22.93s | 30.87s (0.74x) | 28.15s (0.81x) | 41.15s (0.56x) | n/a | 1.00x (22.93s @ n_jobs=1) | 0.56x (41.15s @ n_jobs=8) | 1.79x | 0.07 | [bd0e6682-7b00-4263-a8e7-18e1f7ff7ce5](results/regression_pipeline_tuning/20260630T163317_bd0e6682-7b00-4263-a8e7-18e1f7ff7ce5.json) |
+| #2 | no-gil | pypi | threading | Accelerate | 7.11s | 4.71s (1.51x) | 4.70s (1.51x) | 8.02s (0.89x) | n/a | 1.51x (4.70s @ n_jobs=4) | 0.89x (8.02s @ n_jobs=8) | 1.13x | 0.11 | [31c0ff23-f0ce-4da9-9470-f28f5e26cef5](results/regression_pipeline_tuning/20260630T163223_31c0ff23-f0ce-4da9-9470-f28f5e26cef5.json) |
+| #3 | gil | pypi | threading | Accelerate | 6.57s | 6.08s (1.08x) | 6.53s (1.01x) | 6.98s (0.94x) | n/a | 1.08x (6.08s @ n_jobs=2) | 0.94x (6.98s @ n_jobs=8) | 1.06x | 0.12 | [5a3dda15-7e5e-4b77-a544-ea40d8eace95](results/regression_pipeline_tuning/20260630T163131_5a3dda15-7e5e-4b77-a544-ea40d8eace95.json) |
 
 <details>
 <summary>Full results and GIL vs free-threading comparisons</summary>
@@ -119,11 +119,11 @@ Runs: 16 total, 16 successful, 0 failed
 
 #### Most efficient (absolute speed)
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | gil | conda-forge | loky | OpenBLAS (Haswell, openmp) | 8.25s | 1.76s @ n_jobs=16 | [7dafeda5-8947-4f73-b7b3-0f46aafeabe5](results/regression_pipeline_tuning/20260630T121737_7dafeda5-8947-4f73-b7b3-0f46aafeabe5.json) |
-| #2 | gil | conda-forge | loky | MKL (intel) | 8.53s | 1.76s @ n_jobs=16 | [583d411c-8ccf-4e82-be79-806aedb756e9](results/regression_pipeline_tuning/20260630T122116_583d411c-8ccf-4e82-be79-806aedb756e9.json) |
-| #3 | no-gil | conda-forge | loky | MKL (intel) | 10.32s | 2.10s @ n_jobs=16 | [dc92a4d4-3f1b-449f-b999-7aad18f7c8fc](results/regression_pipeline_tuning/20260630T122251_dc92a4d4-3f1b-449f-b999-7aad18f7c8fc.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=16` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | gil | conda-forge | loky | OpenBLAS (Haswell, openmp) | 8.25s | 4.90s (1.68x) | 2.80s (2.95x) | 2.05s (4.02x) | 1.76s (4.69x) | [7dafeda5-8947-4f73-b7b3-0f46aafeabe5](results/regression_pipeline_tuning/20260630T121737_7dafeda5-8947-4f73-b7b3-0f46aafeabe5.json) |
+| #2 | gil | conda-forge | loky | MKL (intel) | 8.53s | 4.97s (1.72x) | 2.74s (3.11x) | 2.04s (4.19x) | 1.76s (4.83x) | [583d411c-8ccf-4e82-be79-806aedb756e9](results/regression_pipeline_tuning/20260630T122116_583d411c-8ccf-4e82-be79-806aedb756e9.json) |
+| #3 | no-gil | conda-forge | loky | MKL (intel) | 10.32s | 6.57s (1.57x) | 3.56s (2.90x) | 2.45s (4.21x) | 2.10s (4.91x) | [dc92a4d4-3f1b-449f-b999-7aad18f7c8fc](results/regression_pipeline_tuning/20260630T122251_dc92a4d4-3f1b-449f-b999-7aad18f7c8fc.json) |
 
 #### Slowest (absolute duration at any n_jobs)
 
@@ -135,19 +135,19 @@ Runs: 16 total, 16 successful, 0 failed
 
 #### Best scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | no-gil | conda-forge | loky | MKL (intel) | 4.91x | 0.31 | 2.10s @ n_jobs=16 | 10.32s | 2.10s @ n_jobs=16 | [dc92a4d4-3f1b-449f-b999-7aad18f7c8fc](results/regression_pipeline_tuning/20260630T122251_dc92a4d4-3f1b-449f-b999-7aad18f7c8fc.json) |
-| #2 | gil | conda-forge | loky | MKL (intel) | 4.83x | 0.30 | 1.76s @ n_jobs=16 | 8.53s | 1.76s @ n_jobs=16 | [583d411c-8ccf-4e82-be79-806aedb756e9](results/regression_pipeline_tuning/20260630T122116_583d411c-8ccf-4e82-be79-806aedb756e9.json) |
-| #3 | gil | conda-forge | loky | OpenBLAS (Haswell, openmp) | 4.69x | 0.29 | 1.76s @ n_jobs=16 | 8.25s | 1.76s @ n_jobs=16 | [7dafeda5-8947-4f73-b7b3-0f46aafeabe5](results/regression_pipeline_tuning/20260630T121737_7dafeda5-8947-4f73-b7b3-0f46aafeabe5.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=16` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | no-gil | conda-forge | loky | MKL (intel) | 4.91x | 0.31 | 2.10s @ n_jobs=16 | 10.32s | 6.57s (1.57x) | 3.56s (2.90x) | 2.45s (4.21x) | 2.10s (4.91x) | [dc92a4d4-3f1b-449f-b999-7aad18f7c8fc](results/regression_pipeline_tuning/20260630T122251_dc92a4d4-3f1b-449f-b999-7aad18f7c8fc.json) |
+| #2 | gil | conda-forge | loky | MKL (intel) | 4.83x | 0.30 | 1.76s @ n_jobs=16 | 8.53s | 4.97s (1.72x) | 2.74s (3.11x) | 2.04s (4.19x) | 1.76s (4.83x) | [583d411c-8ccf-4e82-be79-806aedb756e9](results/regression_pipeline_tuning/20260630T122116_583d411c-8ccf-4e82-be79-806aedb756e9.json) |
+| #3 | gil | conda-forge | loky | OpenBLAS (Haswell, openmp) | 4.69x | 0.29 | 1.76s @ n_jobs=16 | 8.25s | 4.90s (1.68x) | 2.80s (2.95x) | 2.05s (4.02x) | 1.76s (4.69x) | [7dafeda5-8947-4f73-b7b3-0f46aafeabe5](results/regression_pipeline_tuning/20260630T121737_7dafeda5-8947-4f73-b7b3-0f46aafeabe5.json) |
 
 #### Worst scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | no-gil | conda-forge | threading | MKL (intel) | 10.42s | 6.54s @ n_jobs=4 | 1.59x (6.54s @ n_jobs=4) | 0.32x (32.96s @ n_jobs=16) | 3.16x | 0.02 | [7ae1d70f-b9d1-48d0-9a7b-87d432594d1c](results/regression_pipeline_tuning/20260630T122140_7ae1d70f-b9d1-48d0-9a7b-87d432594d1c.json) |
-| #2 | gil | conda-forge | threading | OpenBLAS (Haswell, openmp) | 8.26s | 8.26s @ n_jobs=1 | 1.00x (8.26s @ n_jobs=1) | 0.32x (25.86s @ n_jobs=16) | 3.13x | 0.02 | [d9b19d91-1ab2-4c9f-a66d-f1502276d58e](results/regression_pipeline_tuning/20260630T121618_d9b19d91-1ab2-4c9f-a66d-f1502276d58e.json) |
-| #3 | no-gil | conda-forge | threading | OpenBLAS (Haswell, openmp) | 10.30s | 8.24s @ n_jobs=2 | 1.25x (8.24s @ n_jobs=2) | 0.34x (30.74s @ n_jobs=16) | 2.98x | 0.02 | [5fffc163-ee00-4640-9d26-b89ab729c80f](results/regression_pipeline_tuning/20260630T121801_5fffc163-ee00-4640-9d26-b89ab729c80f.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=16` | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | no-gil | conda-forge | threading | MKL (intel) | 10.42s | 7.87s (1.32x) | 6.54s (1.59x) | 11.80s (0.88x) | 32.96s (0.32x) | 1.59x (6.54s @ n_jobs=4) | 0.32x (32.96s @ n_jobs=16) | 3.16x | 0.02 | [7ae1d70f-b9d1-48d0-9a7b-87d432594d1c](results/regression_pipeline_tuning/20260630T122140_7ae1d70f-b9d1-48d0-9a7b-87d432594d1c.json) |
+| #2 | gil | conda-forge | threading | OpenBLAS (Haswell, openmp) | 8.26s | 9.22s (0.90x) | 13.48s (0.61x) | 20.97s (0.39x) | 25.86s (0.32x) | 1.00x (8.26s @ n_jobs=1) | 0.32x (25.86s @ n_jobs=16) | 3.13x | 0.02 | [d9b19d91-1ab2-4c9f-a66d-f1502276d58e](results/regression_pipeline_tuning/20260630T121618_d9b19d91-1ab2-4c9f-a66d-f1502276d58e.json) |
+| #3 | no-gil | conda-forge | threading | OpenBLAS (Haswell, openmp) | 10.30s | 8.24s (1.25x) | 8.75s (1.18x) | 20.48s (0.50x) | 30.74s (0.34x) | 1.25x (8.24s @ n_jobs=2) | 0.34x (30.74s @ n_jobs=16) | 2.98x | 0.02 | [5fffc163-ee00-4640-9d26-b89ab729c80f](results/regression_pipeline_tuning/20260630T121801_5fffc163-ee00-4640-9d26-b89ab729c80f.json) |
 
 <details>
 <summary>Full results and GIL vs free-threading comparisons</summary>
@@ -228,11 +228,11 @@ Runs: 20 total, 20 successful, 0 failed
 
 #### Most efficient (absolute speed)
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | gil | conda-forge | loky | MKL (intel) | 9.70s | 3.93s @ n_jobs=4 | [e265d3d1-03f7-42e7-b4fa-f21b276715ad](results/regression_pipeline_tuning/20261223T115346_e265d3d1-03f7-42e7-b4fa-f21b276715ad.json) |
-| #2 | no-gil | conda-forge | threading | MKL (intel) | 10.52s | 3.96s @ n_jobs=4 | [cdecd410-b58a-4afe-85a6-f32404b677bd](results/regression_pipeline_tuning/20261223T114906_cdecd410-b58a-4afe-85a6-f32404b677bd.json) |
-| #3 | no-gil | conda-forge | threading | MKL (tbb) | 10.44s | 3.97s @ n_jobs=4 | [e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8](results/regression_pipeline_tuning/20261223T115040_e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | gil | conda-forge | loky | MKL (intel) | 9.70s | 6.52s (1.49x) | 3.93s (2.47x) | [e265d3d1-03f7-42e7-b4fa-f21b276715ad](results/regression_pipeline_tuning/20261223T115346_e265d3d1-03f7-42e7-b4fa-f21b276715ad.json) |
+| #2 | no-gil | conda-forge | threading | MKL (intel) | 10.52s | 6.56s (1.60x) | 3.96s (2.66x) | [cdecd410-b58a-4afe-85a6-f32404b677bd](results/regression_pipeline_tuning/20261223T114906_cdecd410-b58a-4afe-85a6-f32404b677bd.json) |
+| #3 | no-gil | conda-forge | threading | MKL (tbb) | 10.44s | 6.44s (1.62x) | 3.97s (2.63x) | [e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8](results/regression_pipeline_tuning/20261223T115040_e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8.json) |
 
 #### Slowest (absolute duration at any n_jobs)
 
@@ -244,19 +244,19 @@ Runs: 20 total, 20 successful, 0 failed
 
 #### Best scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | no-gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 2.69x | 0.67 | 4.18s @ n_jobs=4 | 11.26s | 4.18s @ n_jobs=4 | [4befa824-73f0-4b58-9df5-3a710ab4e8df](results/regression_pipeline_tuning/20261223T114408_4befa824-73f0-4b58-9df5-3a710ab4e8df.json) |
-| #2 | no-gil | conda-forge | threading | MKL (intel) | 2.66x | 0.66 | 3.96s @ n_jobs=4 | 10.52s | 3.96s @ n_jobs=4 | [cdecd410-b58a-4afe-85a6-f32404b677bd](results/regression_pipeline_tuning/20261223T114906_cdecd410-b58a-4afe-85a6-f32404b677bd.json) |
-| #3 | no-gil | conda-forge | threading | MKL (tbb) | 2.63x | 0.66 | 3.97s @ n_jobs=4 | 10.44s | 3.97s @ n_jobs=4 | [e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8](results/regression_pipeline_tuning/20261223T115040_e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | no-gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 2.69x | 0.67 | 4.18s @ n_jobs=4 | 11.26s | 6.76s (1.67x) | 4.18s (2.69x) | [4befa824-73f0-4b58-9df5-3a710ab4e8df](results/regression_pipeline_tuning/20261223T114408_4befa824-73f0-4b58-9df5-3a710ab4e8df.json) |
+| #2 | no-gil | conda-forge | threading | MKL (intel) | 2.66x | 0.66 | 3.96s @ n_jobs=4 | 10.52s | 6.56s (1.60x) | 3.96s (2.66x) | [cdecd410-b58a-4afe-85a6-f32404b677bd](results/regression_pipeline_tuning/20261223T114906_cdecd410-b58a-4afe-85a6-f32404b677bd.json) |
+| #3 | no-gil | conda-forge | threading | MKL (tbb) | 2.63x | 0.66 | 3.97s @ n_jobs=4 | 10.44s | 6.44s (1.62x) | 3.97s (2.63x) | [e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8](results/regression_pipeline_tuning/20261223T115040_e2d36c9a-dd5a-44b3-9008-2dca9dd1b5e8.json) |
 
 #### Worst scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | gil | conda-forge | threading | MKL (tbb) | 9.65s | 8.79s @ n_jobs=2 | 1.10x (8.79s @ n_jobs=2) | 1.02x (9.45s @ n_jobs=4) | 0.98x | 0.26 | [89028a6e-0c33-42ce-bdd4-fbfa0b1ae073](results/regression_pipeline_tuning/20261223T115500_89028a6e-0c33-42ce-bdd4-fbfa0b1ae073.json) |
-| #2 | gil | conda-forge | threading | MKL (intel) | 9.48s | 8.77s @ n_jobs=2 | 1.08x (8.77s @ n_jobs=2) | 1.06x (8.95s @ n_jobs=4) | 0.94x | 0.26 | [040575b8-15f8-4fb5-a9b9-6384a82c9ffa](results/regression_pipeline_tuning/20261223T115408_040575b8-15f8-4fb5-a9b9-6384a82c9ffa.json) |
-| #3 | gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 9.99s | 9.32s @ n_jobs=4 | 1.07x (9.32s @ n_jobs=4) | 1.07x (9.32s @ n_jobs=4) | 0.93x | 0.27 | [f6952ba1-0d4e-465f-b926-0766c8e58810](results/regression_pipeline_tuning/20261223T115127_f6952ba1-0d4e-465f-b926-0766c8e58810.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | gil | conda-forge | threading | MKL (tbb) | 9.65s | 8.79s (1.10x) | 9.45s (1.02x) | 1.10x (8.79s @ n_jobs=2) | 1.02x (9.45s @ n_jobs=4) | 0.98x | 0.26 | [89028a6e-0c33-42ce-bdd4-fbfa0b1ae073](results/regression_pipeline_tuning/20261223T115500_89028a6e-0c33-42ce-bdd4-fbfa0b1ae073.json) |
+| #2 | gil | conda-forge | threading | MKL (intel) | 9.48s | 8.77s (1.08x) | 8.95s (1.06x) | 1.08x (8.77s @ n_jobs=2) | 1.06x (8.95s @ n_jobs=4) | 0.94x | 0.26 | [040575b8-15f8-4fb5-a9b9-6384a82c9ffa](results/regression_pipeline_tuning/20261223T115408_040575b8-15f8-4fb5-a9b9-6384a82c9ffa.json) |
+| #3 | gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 9.99s | 9.42s (1.06x) | 9.32s (1.07x) | 1.07x (9.32s @ n_jobs=4) | 1.07x (9.32s @ n_jobs=4) | 0.93x | 0.27 | [f6952ba1-0d4e-465f-b926-0766c8e58810](results/regression_pipeline_tuning/20261223T115127_f6952ba1-0d4e-465f-b926-0766c8e58810.json) |
 
 <details>
 <summary>Full results and GIL vs free-threading comparisons</summary>
@@ -353,11 +353,11 @@ Runs: 8 total, 8 successful, 0 failed
 
 #### Most efficient (absolute speed)
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 84.30s | 39.09s @ n_jobs=4 | [f4deeec9-9df5-4f89-8cca-44d9642d92a3](results/hgb_pipeline_tuning/20261223T172737_f4deeec9-9df5-4f89-8cca-44d9642d92a3.json) |
-| #2 | gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 84.35s | 39.40s @ n_jobs=4 | [245e750e-c322-4df6-b1ae-d6dad6ec93cc](results/hgb_pipeline_tuning/20261223T171406_245e750e-c322-4df6-b1ae-d6dad6ec93cc.json) |
-| #3 | no-gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 86.59s | 40.14s @ n_jobs=4 | [861602c9-6d5e-44e4-8e2b-e63492894e2c](results/hgb_pipeline_tuning/20261223T171711_861602c9-6d5e-44e4-8e2b-e63492894e2c.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 84.30s | 56.13s (1.50x) | 39.09s (2.16x) | [f4deeec9-9df5-4f89-8cca-44d9642d92a3](results/hgb_pipeline_tuning/20261223T172737_f4deeec9-9df5-4f89-8cca-44d9642d92a3.json) |
+| #2 | gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 84.35s | 56.53s (1.49x) | 39.40s (2.14x) | [245e750e-c322-4df6-b1ae-d6dad6ec93cc](results/hgb_pipeline_tuning/20261223T171406_245e750e-c322-4df6-b1ae-d6dad6ec93cc.json) |
+| #3 | no-gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 86.59s | 64.91s (1.33x) | 40.14s (2.16x) | [861602c9-6d5e-44e4-8e2b-e63492894e2c](results/hgb_pipeline_tuning/20261223T171711_861602c9-6d5e-44e4-8e2b-e63492894e2c.json) |
 
 #### Slowest (absolute duration at any n_jobs)
 
@@ -369,19 +369,19 @@ Runs: 8 total, 8 successful, 0 failed
 
 #### Best scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | Baseline | Best | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | no-gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 2.16x | 0.54 | 40.32s @ n_jobs=4 | 87.06s | 40.32s @ n_jobs=4 | [b173882f-e2f2-4f37-b5a1-41b75ed2f883](results/hgb_pipeline_tuning/20261223T173042_b173882f-e2f2-4f37-b5a1-41b75ed2f883.json) |
-| #2 | no-gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 2.16x | 0.54 | 40.14s @ n_jobs=4 | 86.59s | 40.14s @ n_jobs=4 | [861602c9-6d5e-44e4-8e2b-e63492894e2c](results/hgb_pipeline_tuning/20261223T171711_861602c9-6d5e-44e4-8e2b-e63492894e2c.json) |
-| #3 | gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 2.16x | 0.54 | 39.09s @ n_jobs=4 | 84.30s | 39.09s @ n_jobs=4 | [f4deeec9-9df5-4f89-8cca-44d9642d92a3](results/hgb_pipeline_tuning/20261223T172737_f4deeec9-9df5-4f89-8cca-44d9642d92a3.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | Speedup | Parallel efficiency | Duration | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | no-gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 2.16x | 0.54 | 40.32s @ n_jobs=4 | 87.06s | 64.61s (1.35x) | 40.32s (2.16x) | [b173882f-e2f2-4f37-b5a1-41b75ed2f883](results/hgb_pipeline_tuning/20261223T173042_b173882f-e2f2-4f37-b5a1-41b75ed2f883.json) |
+| #2 | no-gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 2.16x | 0.54 | 40.14s @ n_jobs=4 | 86.59s | 64.91s (1.33x) | 40.14s (2.16x) | [861602c9-6d5e-44e4-8e2b-e63492894e2c](results/hgb_pipeline_tuning/20261223T171711_861602c9-6d5e-44e4-8e2b-e63492894e2c.json) |
+| #3 | gil | conda-forge | loky | OpenBLAS (Cooperlake, pthreads) | 2.16x | 0.54 | 39.09s @ n_jobs=4 | 84.30s | 56.13s (1.50x) | 39.09s (2.16x) | [f4deeec9-9df5-4f89-8cca-44d9642d92a3](results/hgb_pipeline_tuning/20261223T172737_f4deeec9-9df5-4f89-8cca-44d9642d92a3.json) |
 
 #### Worst scalability
 
-| Rank | GIL | Distribution | Joblib backend | BLAS | Baseline | Best | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1 | gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 84.25s | 70.52s @ n_jobs=4 | 1.19x (70.52s @ n_jobs=4) | 1.19x (70.52s @ n_jobs=4) | 0.84x | 0.30 | [913051a4-c6aa-454a-9788-e0066f057fcb](results/hgb_pipeline_tuning/20261223T172337_913051a4-c6aa-454a-9788-e0066f057fcb.json) |
-| #2 | gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 84.74s | 69.91s @ n_jobs=4 | 1.21x (69.91s @ n_jobs=4) | 1.21x (69.91s @ n_jobs=4) | 0.83x | 0.30 | [307303b6-c17a-4b7a-b96c-87f5dc7ea559](results/hgb_pipeline_tuning/20261223T171005_307303b6-c17a-4b7a-b96c-87f5dc7ea559.json) |
-| #3 | no-gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 86.84s | 40.97s @ n_jobs=4 | 2.12x (40.97s @ n_jobs=4) | 2.12x (40.97s @ n_jobs=4) | 0.47x | 0.53 | [f7f16601-b029-4f75-8689-bce8bdc3a5dd](results/hgb_pipeline_tuning/20261223T172026_f7f16601-b029-4f75-8689-bce8bdc3a5dd.json) |
+| Rank | GIL | Distribution | Joblib backend | BLAS | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | Peak speedup | Speedup @ max | Slowdown @ max | Max-core efficiency | Run |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 | gil | conda-forge | threading | OpenBLAS (Cooperlake, pthreads) | 84.25s | 81.97s (1.03x) | 70.52s (1.19x) | 1.19x (70.52s @ n_jobs=4) | 1.19x (70.52s @ n_jobs=4) | 0.84x | 0.30 | [913051a4-c6aa-454a-9788-e0066f057fcb](results/hgb_pipeline_tuning/20261223T172337_913051a4-c6aa-454a-9788-e0066f057fcb.json) |
+| #2 | gil | pypi | threading | OpenBLAS (SkylakeX, pthreads) | 84.74s | 83.12s (1.02x) | 69.91s (1.21x) | 1.21x (69.91s @ n_jobs=4) | 1.21x (69.91s @ n_jobs=4) | 0.83x | 0.30 | [307303b6-c17a-4b7a-b96c-87f5dc7ea559](results/hgb_pipeline_tuning/20261223T171005_307303b6-c17a-4b7a-b96c-87f5dc7ea559.json) |
+| #3 | no-gil | pypi | loky | OpenBLAS (SkylakeX, pthreads) | 86.84s | 58.18s (1.49x) | 40.97s (2.12x) | 2.12x (40.97s @ n_jobs=4) | 2.12x (40.97s @ n_jobs=4) | 0.47x | 0.53 | [f7f16601-b029-4f75-8689-bce8bdc3a5dd](results/hgb_pipeline_tuning/20261223T172026_f7f16601-b029-4f75-8689-bce8bdc3a5dd.json) |
 
 <details>
 <summary>Full results and GIL vs free-threading comparisons</summary>
