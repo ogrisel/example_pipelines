@@ -25,11 +25,19 @@ platforms = [
 [feature.gil.dependencies]
 python = ">=3.11,<3.14"
 ipython = "*"
+uv = "*"
+
+[feature.gil.tasks]
+custom-deps = "uv pip install --system --python python $CUSTOM_DEPS"
 
 [feature.freethreading.dependencies]
 # Not ">=3.14,<3.15": that range matches the 3.15 release candidates.
 python-freethreading = "3.14.*"
 ipython = "*"
+uv = "*"
+
+[feature.freethreading.tasks]
+custom-deps = "uv pip install --system --python python $CUSTOM_DEPS"
 
 # ---------------------------------------------------------------------------
 # Development versions of joblib and threadpoolctl, used in all environments:
@@ -255,6 +263,19 @@ run-all-mkl-tbb = { depends-on = [
 
 run-all = { depends-on = ["run-all-common"] }
 
+
+[tasks.custom-deps-all]
+depends-on = [
+  {task = "custom-deps", environment="pypi-gil"},
+  {task = "custom-deps", environment="pypi-freethreading"},
+  {task = "custom-deps", environment="openblas-pthreads-gil"},
+  {task = "custom-deps", environment="openblas-pthreads-freethreading"},
+  {task = "custom-deps", environment="openblas-openmp-gil"},
+  {task = "custom-deps", environment="openblas-openmp-freethreading"},
+  {task = "custom-deps", environment="mkl-gil"},
+  {task = "custom-deps", environment="mkl-freethreading"},
+]
+
 [target.osx-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-newaccelerate", "run-all-mkl"] }
 
@@ -263,6 +284,20 @@ run-all = { depends-on = ["run-all-common", "run-all-newaccelerate"] }
 
 [target.linux-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-mkl", "run-all-mkl-tbb"] }
+
+# The mkl-tbb environments only exist on Linux.
+custom-deps-all = { depends-on = [
+  {task = "custom-deps", environment="pypi-gil"},
+  {task = "custom-deps", environment="pypi-freethreading"},
+  {task = "custom-deps", environment="openblas-pthreads-gil"},
+  {task = "custom-deps", environment="openblas-pthreads-freethreading"},
+  {task = "custom-deps", environment="openblas-openmp-gil"},
+  {task = "custom-deps", environment="openblas-openmp-freethreading"},
+  {task = "custom-deps", environment="mkl-gil"},
+  {task = "custom-deps", environment="mkl-freethreading"},
+  {task = "custom-deps", environment="mkl-tbb-gil"},
+  {task = "custom-deps", environment="mkl-tbb-freethreading"},
+] }
 
 [target.win-64.tasks]
 run-all = { depends-on = ["run-all-common", "run-all-mkl"] }
