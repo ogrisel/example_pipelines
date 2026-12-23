@@ -126,6 +126,9 @@ def _normalize_channel_url(channel_url):
         return "pypi.org"
 
     parsed = urlparse(channel_url)
+    if parsed.scheme == "file":
+        # Built from source by pixi: do not record a machine-specific path.
+        return "local-build"
     if parsed.netloc in {"pypi.org", "files.pythonhosted.org"}:
         return "pypi.org"
 
@@ -233,7 +236,14 @@ def create_run_record(
 ):
     packages = {
         package: _package_info(package)
-        for package in ("numpy", "scipy", "scikit-learn", "pandas", "joblib")
+        for package in (
+            "numpy",
+            "scipy",
+            "scikit-learn",
+            "pandas",
+            "joblib",
+            "threadpoolctl",
+        )
     }
     cpu = _cpu_details()
 
