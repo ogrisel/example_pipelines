@@ -76,17 +76,24 @@ host-dependencies = { flit-core = ">=3.2,<5" }
 [feature.pypi-deps.pypi-dependencies]
 numpy = "*"
 pandas = "*"
+skrub = ">=0.12"
 scikit-learn = ">=1.10.0"
 
 [feature.pypi-gil.tasks]
 pypi-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
+pypi-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 pypi-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
+pypi-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 refresh-results-summary = "python analyze_regression_pipeline_tuning_results.py --output RESULTS_SUMMARY.md"
 dedupe-results = "python dedupe_regression_pipeline_tuning_results.py"
+refresh-hgb-results-summary = "python analyze_regression_pipeline_tuning_results.py --results-dir results/hgb_pipeline_tuning --title 'HGB pipeline tuning results' --output HGB_RESULTS_SUMMARY.md"
+dedupe-hgb-results = "python dedupe_regression_pipeline_tuning_results.py --results-dir results/hgb_pipeline_tuning"
 
 [feature.pypi-ft.tasks]
 pypi-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
+pypi-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 pypi-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
+pypi-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 # ---------------------------------------------------------------------------
 # conda-forge environments with selectable BLAS/LAPACK implementations.
@@ -97,14 +104,19 @@ numpy = "*"
 scipy = "*"
 scikit-learn = ">=1.10.0"
 pandas = "*"
+skrub = ">=0.12"
 
 [feature.openblas-pthreads-gil.tasks]
 openblas-pthreads-gil-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
+openblas-pthreads-gil-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 openblas-pthreads-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
+openblas-pthreads-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.openblas-pthreads-ft.tasks]
 openblas-pthreads-freethreading-threading = "python regression_pipeline_tuning.py --joblib-backend threading"
+openblas-pthreads-freethreading-hgb-threading = "python hgb_pipeline_tuning.py --joblib-backend threading"
 openblas-pthreads-freethreading-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
+openblas-pthreads-freethreading-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 
 [feature.openblas-openmp-deps.dependencies]
 libopenblas = { version = "==0.3.34", build = "*openmp*" }
@@ -262,6 +274,17 @@ run-all-mkl-tbb = { depends-on = [
 ] }
 
 run-all = { depends-on = ["run-all-common"] }
+
+run-all-hgb = { depends-on = [
+  "pypi-gil-hgb-threading",
+  "pypi-gil-hgb-loky",
+  "pypi-freethreading-hgb-threading",
+  "pypi-freethreading-hgb-loky",
+  "openblas-pthreads-gil-hgb-threading",
+  "openblas-pthreads-gil-hgb-loky",
+  "openblas-pthreads-freethreading-hgb-threading",
+  "openblas-pthreads-freethreading-hgb-loky",
+] }
 
 
 [tasks.custom-deps-all]
