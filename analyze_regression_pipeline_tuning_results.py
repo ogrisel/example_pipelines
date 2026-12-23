@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze regression pipeline tuning benchmark results by hardware."""
+"""Analyze pipeline tuning benchmark results by pipeline and hardware."""
 
 from __future__ import annotations
 
@@ -9,10 +9,15 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-RESULTS_DIR = (
-    Path(__file__).resolve().parent / "results" / "regression_pipeline_tuning"
-)
 REPORT_ROOT = Path(__file__).resolve().parent
+RESULTS_ROOT = REPORT_ROOT / "results"
+RESULTS_DIR = RESULTS_ROOT / "regression_pipeline_tuning"
+
+# Name of the results subfolder and title of the report section of each pipeline.
+PIPELINES = {
+    "regression_pipeline_tuning": "Nystroem + RidgeCV pipeline (BLAS-heavy)",
+    "hgb_pipeline_tuning": "HistGradientBoostingRegressor pipeline (OpenMP-heavy)",
+}
 
 
 @dataclass(frozen=True)
@@ -682,7 +687,7 @@ def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
     if not comparisons:
         return []
 
-    lines = ["### GIL vs free-threading comparisons", ""]
+    lines = ["#### GIL vs free-threading comparisons", ""]
     if not paired:
         lines.append("No complete gil/no-gil pairs found for this hardware.")
         lines.append("")
@@ -707,7 +712,7 @@ def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
             )
         )
         lines.append("")
-        lines.append("#### Summary across paired stacks")
+        lines.append("##### Summary across paired stacks")
         lines.append("")
         lines.append(
             md_table(
@@ -727,7 +732,7 @@ def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
         lines.append("")
 
     if partial:
-        lines.append("#### Incomplete pairs (missing counterpart)")
+        lines.append("##### Incomplete pairs (missing counterpart)")
         lines.append("")
         partial_rows = []
         for comparison in partial:
@@ -802,7 +807,7 @@ def report_full_results_table(
         )
 
     return [
-        "### All runs",
+        "#### All runs",
         "",
         md_table(
             [
@@ -949,7 +954,7 @@ def report_hardware(
     failed = [run for run in runs if run.failed]
 
     lines = [
-        f"## {hardware.label()}",
+        f"### {hardware.label()}",
         "",
         f"Runs: {len(runs)} total, {len(successful)} successful, {len(failed)} failed",
         "",
@@ -958,7 +963,7 @@ def report_hardware(
     if not successful:
         lines.append("No successful runs for this hardware.")
         if failed:
-            lines.extend(["", "### Failed setups", ""])
+            lines.extend(["", "#### Failed setups", ""])
             lines.append(
                 md_table(
                     [*RUN_CONFIG_HEADERS, "Results file"],
@@ -1008,21 +1013,21 @@ def report_hardware(
 
     lines.extend(
         [
-            "### Most efficient (absolute speed)",
+            "#### Most efficient (absolute speed)",
             "",
             md_table(
                 ["Rank", *RUN_CONFIG_HEADERS, "BLAS", "Baseline", "Best", "Run"],
                 absolute_rows,
             ),
             "",
-            "### Slowest (absolute duration at any n_jobs)",
+            "#### Slowest (absolute duration at any n_jobs)",
             "",
             md_table(
                 ["Rank", *RUN_CONFIG_HEADERS, "BLAS", "Duration", "Run"],
                 slowest_rows,
             ),
             "",
-            "### Most efficient (scalability)",
+            "#### Best scalability",
             "",
             md_table(
                 [
@@ -1039,7 +1044,7 @@ def report_hardware(
                 scalability_rows,
             ),
             "",
-            "### Most problematic (lack of scalability)",
+            "#### Worst scalability",
             "",
         ]
     )
@@ -1078,7 +1083,7 @@ def report_hardware(
     if failed:
         lines.extend(
             [
-                "### Failed setups (excluded from rankings)",
+                "#### Failed setups (excluded from rankings)",
                 "",
                 md_table(
                     [*RUN_CONFIG_HEADERS, "Results file"],
@@ -1130,18 +1135,67 @@ def analysis_to_dict(analysis: RunAnalysis) -> dict:
     }
 
 
+def report_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(REPORT_ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
+def report_pipeline(title: str, records: list[dict], results_dir: Path) -> list[str]:
+    deduped, duplicates_skipped = dedupe_records(records)
+    grouped = group_by_hardware([analyze_record(record) for record in deduped])
+
+    loaded_message = (
+        f"Loaded {len(records)} result file(s) from `{report_path(results_dir)}`"
+    )
+    if duplicates_skipped:
+        loaded_message += (
+            f", kept {len(deduped)} after deduplicating "
+            f"{duplicates_skipped} older run(s) with the same hardware/setup"
+        )
+
+    lines = [f"## {title}", "", f"{loaded_message}.", ""]
+    for hardware in sorted(grouped, key=lambda key: key.label()):
+        lines.extend(
+            report_hardware(hardware, grouped[hardware], results_dir=results_dir)
+        )
+    return lines
+
+
+def pipeline_to_dict(records: list[dict]) -> dict:
+    deduped, _ = dedupe_records(records)
+    grouped = group_by_hardware([analyze_record(record) for record in deduped])
+    return {
+        hardware.label(): {
+            "runs": [
+                analysis_to_dict(analysis)
+                for analysis in sorted(runs, key=lambda run: run.sort_key)
+            ],
+            "gil_comparisons": [
+                gil_comparison_to_dict(comparison)
+                for comparison in group_gil_comparisons(runs)
+            ],
+        }
+        for hardware, runs in grouped.items()
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Analyze regression pipeline tuning results and rank runtime/hardware "
+            "Analyze the tuning results of all pipelines and rank runtime/hardware "
             "setups by absolute speed and scalability for each CPU."
         )
     )
     parser.add_argument(
-        "--results-dir",
+        "--results-root",
         type=Path,
-        default=RESULTS_DIR,
-        help=f"Directory containing benchmark JSON files (default: {RESULTS_DIR})",
+        default=RESULTS_ROOT,
+        help=(
+            "Directory containing one subfolder of benchmark JSON files per "
+            f"pipeline (default: {RESULTS_ROOT})"
+        ),
     )
     parser.add_argument(
         "--json",
@@ -1153,64 +1207,34 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="Write the markdown report to this file instead of stdout.",
     )
-    parser.add_argument(
-        "--title",
-        default="Regression pipeline tuning results",
-        help="Title of the markdown report.",
-    )
     args = parser.parse_args(argv)
 
-    if not args.results_dir.is_dir():
-        print(f"Results directory not found: {args.results_dir}", file=sys.stderr)
+    records_by_pipeline = {}
+    for pipeline in PIPELINES:
+        records = load_results(args.results_root / pipeline)
+        if records:
+            records_by_pipeline[pipeline] = records
+        else:
+            print(
+                f"No JSON results found in {args.results_root / pipeline}",
+                file=sys.stderr,
+            )
+    if not records_by_pipeline:
         return 1
-
-    records = load_results(args.results_dir)
-    if not records:
-        print(f"No JSON results found in {args.results_dir}", file=sys.stderr)
-        return 1
-
-    raw_count = len(records)
-    records, duplicates_skipped = dedupe_records(records)
-
-    analyses = [analyze_record(record) for record in records]
-    grouped = group_by_hardware(analyses)
 
     if args.json:
-        payload = {}
-        for hardware, runs in sorted(grouped.items(), key=lambda item: item[0].label()):
-            payload[hardware.label()] = {
-                "runs": [
-                    analysis_to_dict(analysis)
-                    for analysis in sorted(runs, key=lambda run: run.sort_key)
-                ],
-                "gil_comparisons": [
-                    gil_comparison_to_dict(comparison)
-                    for comparison in group_gil_comparisons(runs)
-                ],
-            }
+        payload = {
+            pipeline: pipeline_to_dict(records)
+            for pipeline, records in records_by_pipeline.items()
+        }
         json.dump(payload, sys.stdout, indent=2, sort_keys=True)
         sys.stdout.write("\n")
         return 0
 
-    loaded_message = (
-        f"Loaded {raw_count} result file(s) from `{args.results_dir}`"
-        + (
-            f", kept {len(records)} after deduplicating "
-            f"{duplicates_skipped} older run(s) with the same hardware/setup."
-            if duplicates_skipped
-            else "."
-        )
-    )
-
-    report_lines = [
-        f"# {args.title}",
-        "",
-        loaded_message,
-        "",
-    ]
-    for hardware in sorted(grouped, key=lambda key: key.label()):
+    report_lines = ["# Pipeline tuning results", ""]
+    for pipeline, records in records_by_pipeline.items():
         report_lines.extend(
-            report_hardware(hardware, grouped[hardware], results_dir=args.results_dir)
+            report_pipeline(PIPELINES[pipeline], records, args.results_root / pipeline)
         )
     report = "\n".join(report_lines) + "\n"
     if args.output:

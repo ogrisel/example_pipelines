@@ -34,7 +34,6 @@ pixi run run-all-hgb
 
 ```
 pixi run -e pypi-gil refresh-results-summary
-pixi run -e pypi-gil refresh-hgb-results-summary
 ```
 
-Browse results: [RESULTS_SUMMARY.md](./RESULTS_SUMMARY.md) and [HGB_RESULTS_SUMMARY.md](./HGB_RESULTS_SUMMARY.md).
+Browse results: [RESULTS_SUMMARY.md](./RESULTS_SUMMARY.md).

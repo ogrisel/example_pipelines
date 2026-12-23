@@ -86,7 +86,6 @@ pypi-gil-loky = "python regression_pipeline_tuning.py --joblib-backend loky"
 pypi-gil-hgb-loky = "python hgb_pipeline_tuning.py --joblib-backend loky"
 refresh-results-summary = "python analyze_regression_pipeline_tuning_results.py --output RESULTS_SUMMARY.md"
 dedupe-results = "python dedupe_regression_pipeline_tuning_results.py"
-refresh-hgb-results-summary = "python analyze_regression_pipeline_tuning_results.py --results-dir results/hgb_pipeline_tuning --title 'HGB pipeline tuning results' --output HGB_RESULTS_SUMMARY.md"
 dedupe-hgb-results = "python dedupe_regression_pipeline_tuning_results.py --results-dir results/hgb_pipeline_tuning"
 
 [feature.pypi-ft.tasks]
