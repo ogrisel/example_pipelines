@@ -1,0 +1,111 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-23T11:47:44.253444+00:00",
+  "recorded_at": "2026-12-23T11:47:22.551147+00:00",
+  "results_file": "20261223T114722_f6ac545a-98b6-43f8-adbb-45dd1ce832d4.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "threading",
+    "max_n_workers": 1
+  },
+  "run_id": "f6ac545a-98b6-43f8-adbb-45dd1ce832d4",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 4,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) Processor",
+      "physical_cores": 4
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "version": "6.12.120+"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "local-build",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "conda-forge",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "conda-forge",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "conda-forge",
+        "version": "1.10.0"
+      },
+      "scipy": {
+        "channel": "conda-forge",
+        "version": "1.18.1"
+      },
+      "threadpoolctl": {
+        "channel": "local-build",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "openblas-openmp-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.11 free-threading build | packaged by conda-forge | (main, Dec  9 2026, 01:08:27) [GCC 15.3.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "Cooperlake",
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "prefix": "libopenblas",
+        "threading_layer": "openmp",
+        "user_api": "blas",
+        "version": "0.3.34"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 4,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654160499572754,
+      "duration_s": 10.711533308029175,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-23T11:47:22.555175+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654160300890604,
+      "duration_s": 6.8463146686553955,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-23T11:47:33.313164+00:00",
+      "speedup": 1.5645692356312482
+    },
+    {
+      "best_r2": 0.86541614929835,
+      "duration_s": 4.079380035400391,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-23T11:47:40.174169+00:00",
+      "speedup": 2.625774802807221
+    }
+  ]
+}
