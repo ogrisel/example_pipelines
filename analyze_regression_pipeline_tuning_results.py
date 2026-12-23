@@ -61,7 +61,7 @@ class GilComparison:
 class BlasInfo:
     implementation: str | None
     openblas_coretype: str | None
-    openblas_threading_layer: str | None
+    threading_layer: str | None
 
     def label(self) -> str:
         if self.implementation is None:
@@ -71,13 +71,15 @@ class BlasInfo:
                 detail
                 for detail in (
                     self.openblas_coretype,
-                    self.openblas_threading_layer,
+                    self.threading_layer,
                 )
                 if detail
             ]
             if details:
                 return f"OpenBLAS ({', '.join(details)})"
             return "OpenBLAS"
+        if self.implementation == "MKL" and self.threading_layer:
+            return f"MKL ({self.threading_layer})"
         return self.implementation
 
 
@@ -183,7 +185,7 @@ def blas_info_from_record(record: dict) -> BlasInfo:
         return BlasInfo(
             implementation=None,
             openblas_coretype=None,
-            openblas_threading_layer=None,
+            threading_layer=None,
         )
 
     library = blas_libraries[0]
@@ -195,25 +197,25 @@ def blas_info_from_record(record: dict) -> BlasInfo:
         return BlasInfo(
             implementation="Accelerate",
             openblas_coretype=None,
-            openblas_threading_layer=None,
+            threading_layer=None,
         )
     if internal_api == "mkl":
         return BlasInfo(
             implementation="MKL",
             openblas_coretype=None,
-            openblas_threading_layer=None,
+            threading_layer=threading_layer,
         )
     if internal_api == "openblas":
         return BlasInfo(
             implementation="OpenBLAS",
             openblas_coretype=coretype,
-            openblas_threading_layer=threading_layer,
+            threading_layer=threading_layer,
         )
 
     return BlasInfo(
         implementation=internal_api,
         openblas_coretype=coretype,
-        openblas_threading_layer=threading_layer,
+        threading_layer=threading_layer,
     )
 
 
@@ -1096,7 +1098,7 @@ def analysis_to_dict(analysis: RunAnalysis) -> dict:
         "blas": {
             "implementation": analysis.blas.implementation,
             "openblas_coretype": analysis.blas.openblas_coretype,
-            "openblas_threading_layer": analysis.blas.openblas_threading_layer,
+            "threading_layer": analysis.blas.threading_layer,
             "label": analysis.blas.label(),
         },
         "baseline_duration_s": analysis.baseline_duration_s,
