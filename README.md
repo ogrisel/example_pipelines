@@ -13,16 +13,27 @@ scikit-learn pipelines in various settings:
 - ...
 
 
+## Benchmarks
+
+- `regression_pipeline_tuning.py`: BLAS-heavy pipeline (`Nystroem` + `RidgeCV`)
+  tuned with `RandomizedSearchCV`.
+- `hgb_pipeline_tuning.py`: OpenMP-heavy pipeline (`HistGradientBoostingRegressor`)
+  tuned with Optuna via skrub. The dataset has numerical and categorical columns
+  with 2 to 326 categories, and the search chooses between target encoding, native
+  categorical support, or a mix of both based on a cardinality threshold.
+
 ## Run benchmarks
 
 ```
 pixi run run-all
+pixi run run-all-hgb
 ```
 
 ## Analyze results
 
 ```
 pixi run -e pypi-gil refresh-results-summary
+pixi run -e pypi-gil refresh-hgb-results-summary
 ```
 
 Browse results: [RESULTS_SUMMARY.md](./RESULTS_SUMMARY.md).

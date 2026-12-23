@@ -1140,6 +1140,11 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="Write the markdown report to this file instead of stdout.",
     )
+    parser.add_argument(
+        "--title",
+        default="Regression pipeline tuning results",
+        help="Title of the markdown report.",
+    )
     args = parser.parse_args(argv)
 
     if not args.results_dir.is_dir():
@@ -1185,7 +1190,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     report_lines = [
-        "# Regression pipeline tuning results",
+        f"# {args.title}",
         "",
         loaded_message,
         "",
