@@ -4,7 +4,7 @@ Speedups (in parentheses) are relative to `n_jobs=1`. The parallel efficiency is
 
 ## Nystroem + RidgeCV pipeline (BLAS-heavy)
 
-Loaded 76 result file(s) from `results/regression_pipeline_tuning`, kept 52 after deduplicating 24 older run(s) with the same hardware/setup.
+Loaded 52 result file(s) from `results/regression_pipeline_tuning`.
 
 ### Apple M4 (arm64, 10 logical cores)
 
