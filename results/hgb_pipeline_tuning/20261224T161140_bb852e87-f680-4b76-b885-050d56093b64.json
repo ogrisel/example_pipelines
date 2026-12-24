@@ -1,0 +1,157 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 12,
+    "n_samples": 50000,
+    "openml_data_id": 42571,
+    "random_state": 42,
+    "script": "hgb_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T16:14:19.985027+00:00",
+  "recorded_at": "2026-12-24T16:11:40.814100+00:00",
+  "results_file": "20261224T161140_bb852e87-f680-4b76-b885-050d56093b64.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "loky",
+    "max_n_workers": 1
+  },
+  "run_id": "bb852e87-f680-4b76-b885-050d56093b64",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 64,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "pypi.org",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "pypi.org",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "pypi.org",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "pypi.org",
+        "version": "1.11.dev0"
+      },
+      "scipy": {
+        "channel": "pypi.org",
+        "version": "1.18.1"
+      },
+      "skrub": {
+        "channel": "pypi.org",
+        "version": "0.12.0"
+      },
+      "threadpoolctl": {
+        "channel": "pypi.org",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "pypi-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.11 free-threading build | packaged by conda-forge | (main, Dec  9 2026, 01:08:27) [GCC 15.3.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 54.78792048900141,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T16:11:40.822370+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 30.64013640399935,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T16:12:36.901764+00:00",
+      "speedup": 1.7881095490766201
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 17.44626731000244,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T16:13:09.478664+00:00",
+      "speedup": 3.140380662262921
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 12.021153585999855,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T16:13:28.922142+00:00",
+      "speedup": 4.557625863195761
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 9.699619088001782,
+      "error": null,
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T16:13:43.076004+00:00",
+      "speedup": 5.648461036657911
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 9.727343402999395,
+      "error": null,
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T16:13:55.002021+00:00",
+      "speedup": 5.63236211770911
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 10.353122905999044,
+      "error": null,
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T16:14:07.099306+00:00",
+      "speedup": 5.291922155898964
+    }
+  ]
+}
