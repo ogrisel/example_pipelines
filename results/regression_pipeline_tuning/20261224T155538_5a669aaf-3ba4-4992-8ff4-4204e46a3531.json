@@ -1,0 +1,118 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T14:55:59.929039+00:00",
+  "recorded_at": "2026-12-24T14:55:38.577219+00:00",
+  "results_file": "20261224T155538_5a669aaf-3ba4-4992-8ff4-4204e46a3531.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "threading",
+    "max_n_workers": 1
+  },
+  "run_id": "5a669aaf-3ba4-4992-8ff4-4204e46a3531",
+  "system": {
+    "cpu": {
+      "architecture": "arm64",
+      "logical_cores": 10,
+      "manufacturer": "Apple",
+      "model": "Apple M4",
+      "physical_cores": 10
+    },
+    "os": {
+      "family": "Darwin",
+      "platform": "macOS-27.3.1-arm64-arm-64bit-Mach-O",
+      "version": "27.3.0"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "pypi.org",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "pypi.org",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "pypi.org",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "pypi.org",
+        "version": "1.10.0"
+      },
+      "scipy": {
+        "channel": "pypi.org",
+        "version": "1.18.1"
+      },
+      "threadpoolctl": {
+        "channel": "pypi.org",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "pypi-gil"
+    },
+    "python": {
+      "gil_enabled": true,
+      "version": "3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:01:09) [Clang 22.1.8 ]"
+    },
+    "threadpool_libraries": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 10,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": null,
+        "internal_api": "newaccelerate",
+        "num_threads": null,
+        "threading_layer": null,
+        "user_api": "blas",
+        "version": null
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 4.7109644999982265,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T14:55:38.582937+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 4.634322957997938,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T14:55:44.013422+00:00",
+      "speedup": 1.016537807721842
+    },
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 4.443884042000718,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T14:55:49.425045+00:00",
+      "speedup": 1.0601006811773748
+    },
+    {
+      "best_r2": 0.8654154936472574,
+      "duration_s": 4.510882167000091,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T14:55:54.636256+00:00",
+      "speedup": 1.044355477618516
+    }
+  ]
+}
