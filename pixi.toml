@@ -42,14 +42,14 @@ custom-deps = "uv pip install --system --python python $CUSTOM_DEPS"
 # ---------------------------------------------------------------------------
 # Development versions of joblib and threadpoolctl, used in all environments:
 # - joblib: https://github.com/joblib/joblib/pull/1871
-# - threadpoolctl: development branch (named "master" upstream)
+# - threadpoolctl: https://github.com/joblib/threadpoolctl/pull/316
 #
 # The conda-forge environments build them as conda source packages, because PyPI
 # requirements cannot override the versions pinned by the conda solve.
 # ---------------------------------------------------------------------------
 [feature.git-pypi-deps.pypi-dependencies]
 joblib = { git = "https://github.com/itamarst/joblib.git", branch = "combined-over-saturation-prevention" }
-threadpoolctl = { git = "https://github.com/joblib/threadpoolctl.git", branch = "master" }
+threadpoolctl = { git = "https://github.com/itamarst/threadpoolctl.git", branch = "312-revisions-for-joblib" }
 
 [feature.git-conda-deps.dependencies.joblib]
 git = "https://github.com/itamarst/joblib.git"
@@ -62,8 +62,8 @@ host-dependencies = { setuptools = ">=77.0.3" }
 run-dependencies = { cloudpickle = ">=3.0", threadpoolctl = ">=3.7" }
 
 [feature.git-conda-deps.dependencies.threadpoolctl]
-git = "https://github.com/joblib/threadpoolctl.git"
-branch = "master"
+git = "https://github.com/itamarst/threadpoolctl.git"
+branch = "312-revisions-for-joblib"
 
 [feature.git-conda-deps.dependencies.threadpoolctl.package]
 version = "3.9.0.dev0"

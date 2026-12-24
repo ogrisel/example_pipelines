@@ -103,7 +103,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-64-macos-13-3:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -167,7 +167,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py314haf415b6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
@@ -229,7 +229,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/wcwidth-0.9.6-py314hc43f128_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda_source: joblib[1cf5ab31] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   mkl-gil:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -302,7 +302,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-64-macos-13-3:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -368,7 +368,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py311h7c486d0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -432,7 +432,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/wcwidth-0.9.6-py311h4b13a33_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda_source: joblib[1cf5ab31] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   mkl-tbb-freethreading:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -503,7 +503,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   mkl-tbb-gil:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -576,7 +576,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   newaccelerate-freethreading:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -638,7 +638,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py314haf415b6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-arm64-macos-14-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -696,7 +696,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/wcwidth-0.9.6-py314hfe8cefd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda_source: joblib[ae9a1f52] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   newaccelerate-gil:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -760,7 +760,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py311h7c486d0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-arm64-macos-14-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -820,7 +820,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/wcwidth-0.9.6-py311hd0db1b7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda_source: joblib[ae9a1f52] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   openblas-openmp-freethreading:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -885,7 +885,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-8_kmp_llvm.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
@@ -946,7 +946,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[6ba9b414] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[8a4fb70b] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ccc1ff43] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-64-macos-13-3:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -1005,7 +1005,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py314haf415b6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-arm64-macos-14-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -1064,7 +1064,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/wcwidth-0.9.6-py314hfe8cefd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda_source: joblib[ae9a1f52] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
@@ -1127,7 +1127,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/wcwidth-0.9.6-py314hc43f128_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda_source: joblib[1cf5ab31] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   openblas-openmp-gil:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -1194,7 +1194,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-8_kmp_llvm.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
@@ -1257,7 +1257,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda_source: joblib[6ba9b414] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[8a4fb70b] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ccc1ff43] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-64-macos-13-3:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -1318,7 +1318,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py311h7c486d0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-arm64-macos-14-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -1379,7 +1379,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/wcwidth-0.9.6-py311hd0db1b7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda_source: joblib[ae9a1f52] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -1444,7 +1444,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/wcwidth-0.9.6-py311h4b13a33_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda_source: joblib[1cf5ab31] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   openblas-pthreads-freethreading:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -1617,7 +1617,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/at-spi2-atk-2.38.0-h1f2db35_3.tar.bz2
@@ -1786,7 +1786,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
       - conda_source: joblib[6ba9b414] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[8a4fb70b] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ccc1ff43] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-64-macos-13-3:
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -1918,7 +1918,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-arm64-macos-14-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -2050,7 +2050,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda_source: joblib[ae9a1f52] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
@@ -2190,7 +2190,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda_source: joblib[1cf5ab31] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   openblas-pthreads-gil:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -2365,7 +2365,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
       - conda_source: joblib[c312ece3] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/at-spi2-atk-2.38.0-h1f2db35_3.tar.bz2
@@ -2536,7 +2536,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/urllib3-2.8.1-pyh5ded981_0.conda
       - conda_source: joblib[6ba9b414] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[8a4fb70b] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ccc1ff43] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-64-macos-13-3:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
@@ -2670,7 +2670,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zlib-ng-2.3.3-h646e873_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - conda_source: joblib[d3749c16] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       osx-arm64-macos-14-0:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/adwaita-icon-theme-51.0-unix_0.conda
@@ -2804,7 +2804,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zlib-ng-2.3.3-h31dac16_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - conda_source: joblib[ae9a1f52] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       win-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/asttokens-3.0.2-pyhd8ed1ab_0.conda
@@ -2946,7 +2946,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - conda_source: joblib[1cf5ab31] @ git+https://github.com/itamarst/joblib?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   pypi-freethreading:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -2998,7 +2998,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0d/2e/4a57ed216d5bf877387cba4d44c02aa87abe51ad2e06404aa6b597c4da39/pillow-13.0.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3069,7 +3069,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
@@ -3135,7 +3135,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py314haf415b6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0f/5f/6899240107a15773401c7ac0ab5763cb36a04741dab2d8fe87b6bf5ff821/scikit_learn-1.10.0-cp314-cp314t-macosx_10_15_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3201,7 +3201,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/wcwidth-0.9.6-py314hfe8cefd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/21/50/7e949959a56b5559c78ef172b70fc6025706acb289f3f648a15329e4fa6f/pillow-13.0.0-cp314-cp314t-macosx_11_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3267,7 +3267,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/wcwidth-0.9.6-py314hc43f128_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0b/a3/768b560fcc4156685cb563d922b217810cfa7bc135773367f62f1f9d2078/markupsafe-3.0.4-cp314-cp314t-win_amd64.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3346,7 +3346,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/21/59/0a22abdaa8c34c1daa886001c3f238e9b09dbaeaa75febf7f8f203520774/charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3419,7 +3419,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/typing_extensions-4.16.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/1a/b2/d39ef624f5f7391b907febfd2a929406f01b6db9c9c5ed2e637325a5fd44/pandas-3.1.2-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3487,7 +3487,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/wcwidth-0.9.6-py311h7c486d0_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/08/bc/578ab2eaa04705a8978bd9be0fe15c3d43a8fc95097c4f7e39540e79e4fa/pillow-13.0.0-cp313-cp313-macosx_10_13_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/0f/fa/4ae71d860267f2f9eaf7640516f693acf61c9575d48157cdea459c0215aa/numpy-2.5.5-cp313-cp313-macosx_10_13_x86_64.whl
@@ -3555,7 +3555,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/wcwidth-0.9.6-py311hd0db1b7_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/03/bd/a1a721ab8da5632c811caf56b7735646a440eddbbf6e57817ae1a900c9c9/numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
@@ -3623,7 +3623,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/wcwidth-0.9.6-py311h4b13a33_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
       - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
-      - pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+      - pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
       - pypi: https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
@@ -14960,75 +14960,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-ha6c374e_4.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-64/uv-0.13.17-hee19280_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
-- conda_source: threadpoolctl[362873b6] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
-  version: 3.9.0.dev0
-  build: pyh4616a5c_0
-  subdir: noarch
-  noarch: python
-  variants:
-    target_platform: noarch
-  depends:
-  - python *
-  - python >=3.10
-  license: BSD-3-Clause
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.5-h6590445_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libmpdec-4.0.0-hfd05255_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.55.0-h6990d8e_100.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-h6590445_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.15.3-h13615cc_101_cp315.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/tk-8.6.13-h967ab96_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.28000.0-h57928b3_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/uv-0.14.0-hd055ec7_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/vc-14.5-h17caf24_46.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-h0e191be_46.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_46.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-- conda_source: threadpoolctl[8a4fb70b] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
-  version: 3.9.0.dev0
-  build: pyh4616a5c_0
-  subdir: noarch
-  noarch: python
-  variants:
-    target_platform: noarch
-  depends:
-  - python *
-  - python >=3.10
-  license: BSD-3-Clause
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ld_impl_linux-aarch64-2.46.1-bootstrap_h5389653_3.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libedit-3.1.20260512-pl5321hc48eb74_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libexpat-2.11.0-h4154aff_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libffi-3.7.0-hdaad0be_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liblzma-5.8.5-h5bc82ec_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libmpdec-4.0.0-he30d5cf_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.55.0-hd26f1b6_100.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libuuid-2.42.4-hd6fdeab_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libzlib-1.3.2-hef77f89_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ncurses-6.6-h2b6f883_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/openssl-3.6.5-he6ad1d5_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/python-3.15.3-h1c0d211_101_cp315.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/tk-8.6.13-noxft_hf03c496_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/uv-0.14.0-h18dab41_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zstd-1.6.0-hb4c5c4e_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-- conda_source: threadpoolctl[b1508cf0] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+- conda_source: threadpoolctl[35cdcbf8] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   version: 3.9.0.dev0
   build: pyh4616a5c_0
   subdir: noarch
@@ -15064,38 +14996,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-- conda_source: threadpoolctl[c2e9c814] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
-  version: 3.9.0.dev0
-  build: pyh4616a5c_0
-  subdir: noarch
-  noarch: python
-  variants:
-    target_platform: noarch
-  depends:
-  - python *
-  - python >=3.10
-  license: BSD-3-Clause
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libedit-3.1.20260512-pl5321h26f1114_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.5-hd9a3630_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libmpdec-4.0.0-h84a0fba_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.55.0-hcf5279c_100.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-hd9a3630_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.15.3-h3dc335a_101_cp315.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.14.0-h4a07e35_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
-- conda_source: threadpoolctl[c63091eb] @ git+https://github.com/joblib/threadpoolctl?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+- conda_source: threadpoolctl[8a4a74a4] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   version: 3.9.0.dev0
   build: pyh4616a5c_0
   subdir: noarch
@@ -15126,6 +15027,105 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-ha6c374e_4.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-64/uv-0.13.17-hee19280_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
+- conda_source: threadpoolctl[90f839fb] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
+  version: 3.9.0.dev0
+  build: pyh4616a5c_0
+  subdir: noarch
+  noarch: python
+  variants:
+    target_platform: noarch
+  depends:
+  - python *
+  - python >=3.10
+  license: BSD-3-Clause
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.7-hc645fd0_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libedit-3.1.20260512-pl5321h26f1114_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.5-hd9a3630_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libmpdec-4.0.0-h84a0fba_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.55.0-hcf5279c_100.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-hd9a3630_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.15.3-h3dc335a_101_cp315.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.14.0-h4a07e35_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
+- conda_source: threadpoolctl[ccc1ff43] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
+  version: 3.9.0.dev0
+  build: pyh4616a5c_0
+  subdir: noarch
+  noarch: python
+  variants:
+    target_platform: noarch
+  depends:
+  - python *
+  - python >=3.10
+  license: BSD-3-Clause
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/bzip2-1.0.8-h4777abc_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ld_impl_linux-aarch64-2.46.1-bootstrap_h5389653_3.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libedit-3.1.20260512-pl5321hc48eb74_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libexpat-2.11.0-h4154aff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libffi-3.7.0-hdaad0be_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgcc-16.2.0-h205dda4_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libgomp-16.2.0-h8acb6b2_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/liblzma-5.8.5-h5bc82ec_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libmpdec-4.0.0-he30d5cf_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libsqlite-3.55.0-hd26f1b6_100.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libuuid-2.42.4-hd6fdeab_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libzlib-1.3.2-hef77f89_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ncurses-6.6-h2b6f883_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/openssl-3.6.5-he6ad1d5_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/python-3.15.3-h1c0d211_101_cp315.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/tk-8.6.13-noxft_hf03c496_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/uv-0.14.0-h18dab41_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zstd-1.6.0-hb4c5c4e_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+- conda_source: threadpoolctl[ebed926c] @ git+https://github.com/itamarst/threadpoolctl?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
+  version: 3.9.0.dev0
+  build: pyh4616a5c_0
+  subdir: noarch
+  noarch: python
+  variants:
+    target_platform: noarch
+  depends:
+  - python *
+  - python >=3.10
+  license: BSD-3-Clause
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-h4c7d964_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/flit-core-4.2.0-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.5-h6590445_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libmpdec-4.0.0-hfd05255_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.55.0-h6990d8e_100.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-h6590445_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.15.3-h13615cc_101_cp315.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/tk-8.6.13-h967ab96_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.28000.0-h57928b3_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/uv-0.14.0-hd055ec7_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/vc-14.5-h17caf24_46.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-h0e191be_46.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3b_46.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
 - pypi: git+https://github.com/itamarst/joblib.git?branch=combined-over-saturation-prevention#e674ceb5ffb6b2ade074afc296bc08fb5071496b
   name: joblib
   version: 1.7.dev0
@@ -15155,7 +15155,7 @@ packages:
   - sphinx-design ; extra == 'docs'
   - tqdm ; extra == 'docs'
   requires_python: '>=3.11'
-- pypi: git+https://github.com/joblib/threadpoolctl.git?branch=master#f96a4afc88a6a15631a1136f4ace313fa6543d69
+- pypi: git+https://github.com/itamarst/threadpoolctl.git?branch=312-revisions-for-joblib#e115a555fe42a2a80dd578465553d25f157354c8
   name: threadpoolctl
   version: 3.9.0.dev0
   requires_python: '>=3.10'
