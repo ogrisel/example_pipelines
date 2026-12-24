@@ -4,7 +4,38 @@ Speedups (in parentheses) are relative to `n_jobs=1`. The bold cell marks the si
 
 ## Nystroem + RidgeCV pipeline (BLAS-heavy)
 
-Loaded 20 result file(s) from `results/regression_pipeline_tuning`.
+Loaded 36 result file(s) from `results/regression_pipeline_tuning`.
+
+### Apple M4 (arm64, 10 logical cores)
+
+Runs: 16 total, 16 successful, 0 failed
+
+<details>
+<summary>Full results</summary>
+
+#### All runs
+
+| Pixi env | Joblib backend | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | Run |
+| --- | --- | --- | --- | --- | --- | --- |
+| newaccelerate-freethreading | loky | 5.14s | 5.03s (1.02x) | 3.49s (1.47x) | 2.69s (1.91x) | [2cc82823-5cf4-4b26-9937-2dc0a330e97b](results/regression_pipeline_tuning/20261224T160636_2cc82823-5cf4-4b26-9937-2dc0a330e97b.json) |
+| newaccelerate-freethreading | threading | 5.34s | 3.58s (1.49x) | 2.32s (2.30x) | 2.92s (1.83x) | [8a18a4d9-81ed-4345-bfde-afeb06c534ff](results/regression_pipeline_tuning/20261224T160617_8a18a4d9-81ed-4345-bfde-afeb06c534ff.json) |
+| newaccelerate-gil | loky | 4.84s | 4.51s (1.07x) | 2.53s (1.91x) | **2.24s (2.16x)** | [c7d77773-52c2-47a1-9342-d07689353ea8](results/regression_pipeline_tuning/20261224T160524_c7d77773-52c2-47a1-9342-d07689353ea8.json) |
+| newaccelerate-gil | threading | 4.78s | 4.71s (1.02x) | 4.54s (1.05x) | 4.55s (1.05x) | [45faa322-1cdd-4898-960d-a4623ae119d0](results/regression_pipeline_tuning/20261224T160501_45faa322-1cdd-4898-960d-a4623ae119d0.json) |
+| openblas-openmp-freethreading | loky | 6.68s | 4.86s (1.37x) | 3.57s (1.87x) | 4.08s (1.64x) | [71f836f3-b808-4753-b701-dcaf645fde61](results/regression_pipeline_tuning/20261224T160359_71f836f3-b808-4753-b701-dcaf645fde61.json) |
+| openblas-openmp-freethreading | threading | 6.89s | 4.14s (1.67x) | 4.60s (1.50x) | 3.41s (2.02x) | [59efa972-185a-4719-9e79-6a8ace848444](results/regression_pipeline_tuning/20261224T160336_59efa972-185a-4719-9e79-6a8ace848444.json) |
+| openblas-openmp-gil | loky | 6.57s | 4.83s (1.36x) | 3.29s (2.00x) | **3.13s (2.10x)** | [d805195b-32ac-433a-9da0-2cb6e27f76cc](results/regression_pipeline_tuning/20261224T160253_d805195b-32ac-433a-9da0-2cb6e27f76cc.json) |
+| openblas-openmp-gil | threading | 6.61s | 5.49s (1.20x) | 5.92s (1.12x) | 4.95s (1.34x) | [0bd7e651-22c2-4dc6-aa11-9c945c876c5c](results/regression_pipeline_tuning/20261224T160226_0bd7e651-22c2-4dc6-aa11-9c945c876c5c.json) |
+| openblas-pthreads-freethreading | loky | 11.12s | 8.49s (1.31x) | 6.20s (1.79x) | 3.76s (2.96x) | [e5c5f04d-889c-4d83-b567-ef6fa1c9c3c5](results/regression_pipeline_tuning/20261224T160131_e5c5f04d-889c-4d83-b567-ef6fa1c9c3c5.json) |
+| openblas-pthreads-freethreading | threading | 11.44s | 6.77s (1.69x) | 4.42s (2.59x) | 3.58s (3.20x) | [8a49dd8e-f3b4-4df1-8605-1d4fe76c9a25](results/regression_pipeline_tuning/20261224T160100_8a49dd8e-f3b4-4df1-8605-1d4fe76c9a25.json) |
+| openblas-pthreads-gil | loky | 10.46s | 7.85s (1.33x) | 5.04s (2.08x) | **3.11s (3.36x)** | [227fa20a-59c3-4e13-b933-75ec03b0e457](results/regression_pipeline_tuning/20261224T155942_227fa20a-59c3-4e13-b933-75ec03b0e457.json) |
+| openblas-pthreads-gil | threading | 10.95s | 11.36s (0.96x) | 6.17s (1.77x) | 5.11s (2.14x) | [3c669c4f-80e5-4a21-af90-f85ce270ab06](results/regression_pipeline_tuning/20261224T155903_3c669c4f-80e5-4a21-af90-f85ce270ab06.json) |
+| pypi-freethreading | loky | 5.25s | 4.59s (1.14x) | 3.65s (1.44x) | 2.49s (2.11x) | [8f820ab6-5b5f-4647-afd6-a0b04242b66f](results/regression_pipeline_tuning/20261224T155731_8f820ab6-5b5f-4647-afd6-a0b04242b66f.json) |
+| pypi-freethreading | threading | 5.14s | 3.33s (1.54x) | 2.50s (2.05x) | 2.75s (1.87x) | [517589b5-ac81-4637-856a-6789b39a5f6e](results/regression_pipeline_tuning/20261224T155713_517589b5-ac81-4637-856a-6789b39a5f6e.json) |
+| pypi-gil | loky | 4.75s | 4.24s (1.12x) | 3.19s (1.49x) | **2.27s (2.09x)** | [e93443ea-84c4-48f8-afc2-ca1291789db9](results/regression_pipeline_tuning/20261224T155600_e93443ea-84c4-48f8-afc2-ca1291789db9.json) |
+| pypi-gil | threading | 4.71s | 4.63s (1.02x) | 4.44s (1.06x) | 4.51s (1.04x) | [5a669aaf-3ba4-4992-8ff4-4204e46a3531](results/regression_pipeline_tuning/20261224T155538_5a669aaf-3ba4-4992-8ff4-4204e46a3531.json) |
+
+
+</details>
 
 ### Intel(R) Xeon(R) 6975P-C (x86_64, 64 logical cores)
 
@@ -43,7 +74,30 @@ Runs: 20 total, 20 successful, 0 failed
 
 ## HistGradientBoostingRegressor pipeline (OpenMP-heavy)
 
-Loaded 8 result file(s) from `results/hgb_pipeline_tuning`.
+Loaded 16 result file(s) from `results/hgb_pipeline_tuning`.
+
+### Apple M4 (arm64, 10 logical cores)
+
+Runs: 8 total, 8 successful, 0 failed
+
+<details>
+<summary>Full results</summary>
+
+#### All runs
+
+| Pixi env | Joblib backend | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | Run |
+| --- | --- | --- | --- | --- | --- | --- |
+| openblas-pthreads-freethreading | loky | 81.50s | 60.20s (1.35x) | 44.93s (1.81x) | 37.52s (2.17x) | [f47beaa7-6301-4b8d-a4dd-ef2532e425dd](results/hgb_pipeline_tuning/20261224T163428_f47beaa7-6301-4b8d-a4dd-ef2532e425dd.json) |
+| openblas-pthreads-freethreading | threading | 78.18s | 52.90s (1.48x) | 38.52s (2.03x) | **28.17s (2.78x)** | [34b9404a-555e-495d-98b3-9ddeb42deb62](results/hgb_pipeline_tuning/20261224T163102_34b9404a-555e-495d-98b3-9ddeb42deb62.json) |
+| openblas-pthreads-gil | loky | 77.84s | 55.15s (1.41x) | 40.51s (1.92x) | 30.35s (2.56x) | [2862423e-e9f0-4686-9fd3-ff1f3883186d](results/hgb_pipeline_tuning/20261224T162718_2862423e-e9f0-4686-9fd3-ff1f3883186d.json) |
+| openblas-pthreads-gil | threading | 76.59s | 60.12s (1.27x) | 49.91s (1.53x) | 43.86s (1.75x) | [5dc1ce2b-5939-4d98-a172-303d2c65d786](results/hgb_pipeline_tuning/20261224T162320_5dc1ce2b-5939-4d98-a172-303d2c65d786.json) |
+| pypi-freethreading | loky | 81.04s | 55.00s (1.47x) | 39.59s (2.05x) | 32.43s (2.50x) | [240aafc7-6ff4-43a9-b76f-c9307d084dd5](results/hgb_pipeline_tuning/20261224T161933_240aafc7-6ff4-43a9-b76f-c9307d084dd5.json) |
+| pypi-freethreading | threading | 76.93s | 47.83s (1.61x) | 37.73s (2.04x) | **30.09s (2.56x)** | [1510ba5e-57ab-4123-bd20-6cdb6dc47d09](results/hgb_pipeline_tuning/20261224T161612_1510ba5e-57ab-4123-bd20-6cdb6dc47d09.json) |
+| pypi-gil | loky | 76.56s | 52.78s (1.45x) | 38.69s (1.98x) | 32.26s (2.37x) | [883a4bc9-e0b7-4254-a989-3b1e9ca941e0](results/hgb_pipeline_tuning/20261224T161234_883a4bc9-e0b7-4254-a989-3b1e9ca941e0.json) |
+| pypi-gil | threading | 74.13s | 60.19s (1.23x) | 56.28s (1.32x) | 44.58s (1.66x) | [00b2bb12-c911-4565-a4b5-9589c013349f](results/hgb_pipeline_tuning/20261224T160831_00b2bb12-c911-4565-a4b5-9589c013349f.json) |
+
+
+</details>
 
 ### Intel(R) Xeon(R) 6975P-C (x86_64, 64 logical cores)
 
