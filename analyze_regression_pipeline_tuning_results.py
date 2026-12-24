@@ -788,23 +788,6 @@ def scalability_row(
     ]
 
 
-def problematic_row(
-    rank: int,
-    run: RunAnalysis,
-    results_dir: Path,
-    n_jobs_values: list[int],
-) -> list[str]:
-    return [
-        f"#{rank}",
-        *run_config_columns(run),
-        fmt_blas(run.blas),
-        *timing_columns(run, n_jobs_values),
-        f"{fmt_ratio(run.slowdown_at_max)}x",
-        fmt_ratio(run.parallel_efficiency_at_max),
-        run_reference(run, results_dir),
-    ]
-
-
 def problematic_sort_key(run: RunAnalysis) -> tuple:
     return (
         run.speedup_at_max_n_jobs if run.speedup_at_max_n_jobs is not None else 999,
@@ -884,7 +867,7 @@ def report_hardware(
     ]
 
     problematic_rows = [
-        problematic_row(rank, run, results_dir, n_jobs_values)
+        timed_run_row(rank, run, results_dir, n_jobs_values)
         for rank, run in enumerate(
             sorted(successful, key=problematic_sort_key)[:TOP_N],
             start=1,
@@ -945,8 +928,6 @@ def report_hardware(
                     *RUN_CONFIG_HEADERS,
                     "BLAS",
                     *timing_headers(n_jobs_values),
-                    "Slowdown @ max",
-                    "Max-core efficiency",
                     "Run",
                 ],
                 problematic_rows,
