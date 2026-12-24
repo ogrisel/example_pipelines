@@ -550,42 +550,55 @@ def pixi_environment_variant(pixi_environment: str | None) -> tuple[str, str] | 
     return None
 
 
-def matching_pixi_environment_pairs(
+def complete_pixi_environment_groups(
     runs: list[RunAnalysis],
-) -> list[tuple[int, int]]:
-    buckets: dict[tuple[HardwareKey, str, str], dict[str, int]] = {}
+) -> list[list[int]]:
+    required_configurations = {
+        ("gil", "loky"),
+        ("gil", "threading"),
+        ("freethreading", "loky"),
+        ("freethreading", "threading"),
+    }
+    buckets: dict[
+        tuple[HardwareKey, str], dict[tuple[str, str], int]
+    ] = {}
     for index, run in enumerate(runs):
+        if run.failed:
+            continue
         variant = pixi_environment_variant(run.setup.pixi_environment)
         backend = run.setup.joblib_backend
-        if variant is None or backend is None:
+        if variant is None or backend not in {"loky", "threading"}:
             continue
         prefix, variant_name = variant
-        key = (run.hardware, prefix, backend)
-        buckets.setdefault(key, {})[variant_name] = index
+        key = (run.hardware, prefix)
+        buckets.setdefault(key, {})[(variant_name, backend)] = index
 
     return [
-        (variants["gil"], variants["freethreading"])
+        sorted(variants[configuration] for configuration in required_configurations)
         for variants in buckets.values()
-        if "gil" in variants and "freethreading" in variants
+        if required_configurations <= variants.keys()
     ]
 
 
-def pairwise_bold_n_jobs(runs: list[RunAnalysis]) -> dict[int, set[int]]:
+def fastest_group_bold_n_jobs(
+    runs: list[RunAnalysis],
+    n_jobs_values: list[int],
+) -> dict[int, set[int]]:
     bold_by_run: dict[int, set[int]] = {}
-    for left_index, right_index in matching_pixi_environment_pairs(runs):
-        left = runs[left_index]
-        right = runs[right_index]
-        if left.failed or right.failed:
-            continue
-        left_timings = dict(left.timing_points)
-        right_timings = dict(right.timing_points)
-        for n_jobs in left_timings.keys() & right_timings.keys():
-            left_duration = left_timings[n_jobs]
-            right_duration = right_timings[n_jobs]
-            if left_duration <= right_duration:
-                bold_by_run.setdefault(left_index, set()).add(n_jobs)
-            if right_duration <= left_duration:
-                bold_by_run.setdefault(right_index, set()).add(n_jobs)
+    for group in complete_pixi_environment_groups(runs):
+        winner: tuple[float, int, int] | None = None
+        for row_index in group:
+            timings_by_n_jobs = dict(runs[row_index].timing_points)
+            for n_jobs in n_jobs_values:
+                duration = timings_by_n_jobs.get(n_jobs)
+                if duration is None:
+                    continue
+                candidate = (duration, row_index, n_jobs)
+                if winner is None or candidate < winner:
+                    winner = candidate
+        if winner is not None:
+            _, row_index, n_jobs = winner
+            bold_by_run.setdefault(row_index, set()).add(n_jobs)
     return bold_by_run
 
 
@@ -600,7 +613,7 @@ def report_full_results_table(
         return []
 
     n_jobs_values = measured_n_jobs_values(successful)
-    bold_by_run = pairwise_bold_n_jobs(successful)
+    bold_by_run = fastest_group_bold_n_jobs(successful, n_jobs_values)
     rows = [
         [
             *run_config_columns(run),
@@ -836,9 +849,9 @@ def main(argv: list[str] | None = None) -> int:
     report_lines = [
         "# Pipeline tuning results",
         "",
-        "Speedups (in parentheses) are relative to `n_jobs=1`. Bold cells mark the "
-        "lower duration in matching pixi environment pairs with the same Joblib "
-        "backend; ties are bold in both rows.",
+        "Speedups (in parentheses) are relative to `n_jobs=1`. The bold cell marks "
+        "the single fastest absolute duration within each four-row GIL/free-threading "
+        "× Joblib-backend group.",
         "",
     ]
     for pipeline, records in records_by_pipeline.items():
