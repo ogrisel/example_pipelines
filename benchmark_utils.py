@@ -3,9 +3,11 @@
 import json
 import os
 import platform
+import signal
 import subprocess
 import sys
 import sysconfig
+import tempfile
 import time
 import traceback
 from datetime import datetime, timezone
@@ -13,6 +15,7 @@ from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 from urllib.parse import urlparse
 
+import cloudpickle
 import joblib
 import threadpoolctl
 from sklearn.utils.parallel import Parallel, delayed
@@ -259,46 +262,202 @@ def create_run_record(
     }
 
 
-def run_scalability_benchmark(fit_search, n_jobs_list, run_record, capture_errors=True):
-    """Time ``fit_search(n_jobs)`` for each ``n_jobs`` and append to ``run_record``.
+def _atomic_write_text(path, text):
+    temporary_path = path.with_name(path.name + ".tmp")
+    temporary_path.write_text(text, encoding="utf-8")
+    temporary_path.replace(path)
 
-    ``fit_search`` must return the best cross-validated R2 score of the search.
-    """
-    for n_jobs in n_jobs_list:
-        # Warm-up joblib workers to ignore the process startup overhead: nominally,
-        # Python programs should not change the number of workers so often.
-        Parallel(n_jobs=n_jobs)([delayed(lambda: None)() for _ in range(10)])
 
-        timing_record = {
-            "recorded_at": datetime.now(timezone.utc).isoformat(),
-            "n_jobs": int(n_jobs),
-            "duration_s": None,
-            "speedup": None,
-            "best_r2": None,
+def _write_worker_result(path, result):
+    _atomic_write_text(path, json.dumps(result))
+
+
+def _fit_worker_main(argv):
+    if len(argv) != 7 or argv[1] != "--fit-worker":
+        raise SystemExit(
+            "usage: benchmark_utils.py --fit-worker "
+            "PAYLOAD READY RESULT N_JOBS BACKEND"
+        )
+    payload_path, ready_path, result_path = map(Path, argv[2:5])
+    n_jobs = int(argv[5])
+    backend = argv[6]
+    started_at = None
+    try:
+        with payload_path.open("rb") as file:
+            fit_search = cloudpickle.load(file)
+        with joblib.parallel_config(backend=backend):
+            Parallel(n_jobs=n_jobs)([delayed(lambda: None)() for _ in range(10)])
+            started_at = time.monotonic()
+            _atomic_write_text(ready_path, str(started_at))
+            best_r2 = fit_search(n_jobs)
+        result = {
+            "duration_s": time.monotonic() - started_at,
+            "best_r2": float(best_r2),
             "error": None,
         }
-        run_record["timings"].append(timing_record)
-        tic = time.time()
-        try:
-            best_r2 = fit_search(n_jobs)
-        except Exception:
-            if not capture_errors:
-                raise
-            timing_record["duration_s"] = time.time() - tic
-            timing_record["error"] = traceback.format_exc()
-            print(f"n_jobs: {n_jobs}, failed after {timing_record['duration_s']:.3f} s")
-            continue
+    except Exception:
+        result = {
+            "duration_s": (
+                time.monotonic() - started_at if started_at is not None else None
+            ),
+            "best_r2": None,
+            "error": traceback.format_exc(),
+        }
+    _write_worker_result(result_path, result)
 
-        duration = time.time() - tic
-        timing_record["duration_s"] = duration
-        timing_record["best_r2"] = float(best_r2)
-        baseline = run_record["timings"][0]
-        if baseline["error"] is None:
-            timing_record["speedup"] = baseline["duration_s"] / duration
-            speedup_msg = f"speedup: {timing_record['speedup']:.2f}x"
-        else:
-            speedup_msg = "speedup: n/a"
-        print(
-            f"n_jobs: {n_jobs}, duration: {duration:.3f} s, {speedup_msg}, "
-            f"Best R2: {best_r2:.4f}"
+
+def _terminate_fit_process(process):
+    if os.name == "posix":
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    elif os.name == "nt":
+        subprocess.run(
+            ["taskkill", "/F", "/T", "/PID", str(process.pid)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
         )
+    else:
+        raise RuntimeError(
+            f"Hard fit timeouts are unsupported on platform {platform.system()}"
+        )
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired as error:
+        raise RuntimeError("Failed to terminate the timed-out fit process") from error
+
+
+def _run_fit_subprocess(payload_path, directory, n_jobs, backend, timeout_s):
+    ready_path = directory / f"ready-{n_jobs}"
+    result_path = directory / f"result-{n_jobs}.json"
+    command = [
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "--fit-worker",
+        str(payload_path),
+        str(ready_path),
+        str(result_path),
+        str(n_jobs),
+        backend,
+    ]
+    if os.name == "posix":
+        process = subprocess.Popen(command, start_new_session=True)
+    elif os.name == "nt":
+        process = subprocess.Popen(
+            command, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP
+        )
+    else:
+        raise RuntimeError(
+            f"Hard fit timeouts are unsupported on platform {platform.system()}"
+        )
+
+    started_at = None
+    deadline = None
+    try:
+        while True:
+            if started_at is None and ready_path.exists():
+                started_at = float(ready_path.read_text(encoding="utf-8"))
+                if timeout_s is not None:
+                    deadline = started_at + timeout_s
+            if result_path.exists():
+                process.wait(timeout=10)
+                return json.loads(result_path.read_text(encoding="utf-8"))
+            returncode = process.poll()
+            if returncode is not None:
+                return {
+                    "duration_s": None,
+                    "best_r2": None,
+                    "error": (
+                        f"Fit worker exited with code {returncode} without a result"
+                    ),
+                }
+            if deadline is not None and time.monotonic() >= deadline:
+                duration_s = time.monotonic() - started_at
+                _terminate_fit_process(process)
+                return {
+                    "duration_s": duration_s,
+                    "best_r2": None,
+                    "error": "interrupted",
+                }
+            time.sleep(0.01)
+    finally:
+        if process.poll() is None:
+            _terminate_fit_process(process)
+
+
+def run_scalability_benchmark(fit_search, n_jobs_list, run_record, capture_errors=True):
+    """Time isolated fits with a hard 1.5x baseline deadline after n_jobs=1."""
+    backend = run_record["run"]["joblib_backend"]
+    baseline_duration_s = None
+    with tempfile.TemporaryDirectory(prefix="pipeline-tuning-") as temporary_directory:
+        directory = Path(temporary_directory)
+        payload_path = directory / "fit-search.cloudpickle"
+        with payload_path.open("wb") as file:
+            cloudpickle.dump(fit_search, file)
+
+        for n_jobs in n_jobs_list:
+            n_jobs = int(n_jobs)
+            if n_jobs > 1 and baseline_duration_s is None:
+                raise RuntimeError(
+                    "A successful n_jobs=1 baseline is required to enforce fit timeouts"
+                )
+            timeout_s = (
+                1.5 * baseline_duration_s
+                if n_jobs > 1 and baseline_duration_s is not None
+                else None
+            )
+            timing_record = {
+                "recorded_at": datetime.now(timezone.utc).isoformat(),
+                "n_jobs": n_jobs,
+                "duration_s": None,
+                "speedup": None,
+                "best_r2": None,
+                "error": None,
+            }
+            run_record["timings"].append(timing_record)
+            outcome = _run_fit_subprocess(
+                payload_path, directory, n_jobs, backend, timeout_s
+            )
+            timing_record["duration_s"] = outcome["duration_s"]
+            timing_record["best_r2"] = outcome["best_r2"]
+            timing_record["error"] = outcome["error"]
+
+            if outcome["error"] == "interrupted":
+                print(
+                    f"n_jobs: {n_jobs}, interrupted after "
+                    f"{outcome['duration_s']:.3f} s"
+                )
+                continue
+            if outcome["error"] is not None:
+                if not capture_errors:
+                    raise RuntimeError(outcome["error"])
+                duration_s = outcome["duration_s"]
+                duration_msg = (
+                    f"{duration_s:.3f} s"
+                    if duration_s is not None
+                    else "unknown duration"
+                )
+                print(
+                    f"n_jobs: {n_jobs}, failed after {duration_msg}"
+                )
+                continue
+
+            duration = outcome["duration_s"]
+            best_r2 = outcome["best_r2"]
+            if n_jobs == 1:
+                baseline_duration_s = duration
+            if baseline_duration_s is not None:
+                timing_record["speedup"] = baseline_duration_s / duration
+                speedup_msg = f"speedup: {timing_record['speedup']:.2f}x"
+            else:
+                speedup_msg = "speedup: n/a"
+            print(
+                f"n_jobs: {n_jobs}, duration: {duration:.3f} s, {speedup_msg}, "
+                f"Best R2: {best_r2:.4f}"
+            )
+
+
+if __name__ == "__main__":
+    _fit_worker_main(sys.argv)

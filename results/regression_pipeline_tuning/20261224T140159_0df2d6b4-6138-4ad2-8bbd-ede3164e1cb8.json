@@ -7,28 +7,28 @@
     "random_state": 42,
     "script": "regression_pipeline_tuning.py"
   },
-  "completed_at": "2026-12-24T08:38:21.436940+00:00",
-  "recorded_at": "2026-12-24T08:38:00.166350+00:00",
-  "results_file": "20261224T083800_4ab7762e-42c8-472e-8830-644d3de972f3.json",
+  "completed_at": "2026-12-24T14:02:58.856950+00:00",
+  "recorded_at": "2026-12-24T14:01:59.298364+00:00",
+  "results_file": "20261224T140159_0df2d6b4-6138-4ad2-8bbd-ede3164e1cb8.json",
   "run": {
     "array_api_namespace": "numpy",
     "device": "cpu",
     "joblib_backend": "threading",
     "max_n_workers": 1
   },
-  "run_id": "4ab7762e-42c8-472e-8830-644d3de972f3",
+  "run_id": "0df2d6b4-6138-4ad2-8bbd-ede3164e1cb8",
   "system": {
     "cpu": {
       "architecture": "x86_64",
-      "logical_cores": 4,
+      "logical_cores": 64,
       "manufacturer": "GenuineIntel",
-      "model": "Intel(R) Xeon(R) Processor",
-      "physical_cores": 4
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
     },
     "os": {
       "family": "Linux",
-      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
-      "version": "6.12.120+"
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
     },
     "packages": {
       "joblib": {
@@ -66,14 +66,14 @@
     "threadpool_libraries": [
       {
         "internal_api": "openmp",
-        "num_threads": 4,
+        "num_threads": 64,
         "prefix": "libomp",
         "user_api": "openmp",
         "version": null
       },
       {
         "internal_api": "mkl",
-        "num_threads": 4,
+        "num_threads": 32,
         "prefix": "libmkl_rt",
         "threading_layer": "tbb",
         "user_api": "blas",
@@ -83,28 +83,60 @@
   },
   "timings": [
     {
-      "best_r2": 0.8654160896937052,
-      "duration_s": 10.603009939193726,
+      "best_r2": 0.8654157121976217,
+      "duration_s": 8.076485939000122,
       "error": null,
       "n_jobs": 1,
-      "recorded_at": "2026-12-24T08:38:00.170551+00:00",
+      "recorded_at": "2026-12-24T14:01:59.302925+00:00",
       "speedup": 1.0
     },
     {
-      "best_r2": 0.8654160896937052,
-      "duration_s": 6.573281764984131,
+      "best_r2": 0.8654162089029948,
+      "duration_s": 5.2634176060018945,
       "error": null,
       "n_jobs": 2,
-      "recorded_at": "2026-12-24T08:38:10.788450+00:00",
-      "speedup": 1.6130466208942928
+      "recorded_at": "2026-12-24T14:02:08.312886+00:00",
+      "speedup": 1.5344566104332051
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 3.5878625299992564,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T14:02:14.508951+00:00",
+      "speedup": 2.251057801537841
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 5.237545050000335,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T14:02:19.044889+00:00",
+      "speedup": 1.5420365575661454
     },
     {
       "best_r2": 0.8654160698254904,
-      "duration_s": 4.0618205070495605,
+      "duration_s": 6.796059533000516,
       "error": null,
-      "n_jobs": 4,
-      "recorded_at": "2026-12-24T08:38:17.375083+00:00",
-      "speedup": 2.610408293717434
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T14:02:25.221183+00:00",
+      "speedup": 1.1884071791575797
+    },
+    {
+      "best_r2": null,
+      "duration_s": 12.116377916001511,
+      "error": "interrupted",
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T14:02:32.964855+00:00",
+      "speedup": null
+    },
+    {
+      "best_r2": null,
+      "duration_s": 12.122973348999949,
+      "error": "interrupted",
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T14:02:45.896148+00:00",
+      "speedup": null
     }
   ]
 }

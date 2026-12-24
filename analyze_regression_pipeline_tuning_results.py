@@ -88,6 +88,13 @@ class BlasInfo:
         return self.implementation
 
 
+@dataclass(frozen=True)
+class TimingPoint:
+    n_jobs: int
+    duration_s: float | None
+    error: str | None
+
+
 @dataclass
 class RunAnalysis:
     run_id: str
@@ -109,7 +116,7 @@ class RunAnalysis:
     parallel_efficiency_at_max: float | None
     slowdown_at_max: float | None
     failed: bool
-    timing_points: list[tuple[int, float]]
+    timing_points: list[TimingPoint]
 
     @property
     def setup_label(self) -> str:
@@ -263,6 +270,14 @@ def successful_timings(record: dict) -> list[dict]:
 
 def analyze_record(record: dict) -> RunAnalysis:
     timings = successful_timings(record)
+    timing_points = [
+        TimingPoint(
+            n_jobs=timing["n_jobs"],
+            duration_s=timing.get("duration_s"),
+            error=timing.get("error"),
+        )
+        for timing in record.get("timings", [])
+    ]
     hardware = hardware_key(record)
     setup = setup_key(record)
     distribution = distribution_from_record(record)
@@ -289,7 +304,7 @@ def analyze_record(record: dict) -> RunAnalysis:
             parallel_efficiency_at_max=None,
             slowdown_at_max=None,
             failed=True,
-            timing_points=[],
+            timing_points=timing_points,
         )
 
     baseline = next((t for t in timings if t["n_jobs"] == 1), timings[0])
@@ -355,9 +370,7 @@ def analyze_record(record: dict) -> RunAnalysis:
         parallel_efficiency_at_max=parallel_efficiency_at_max,
         slowdown_at_max=slowdown_at_max,
         failed=False,
-        timing_points=[
-            (timing["n_jobs"], timing["duration_s"]) for timing in timings
-        ],
+        timing_points=timing_points,
     )
 
 
@@ -510,8 +523,29 @@ def fmt_timing_cell(
     return f"{fmt_seconds(duration_s)} ({fmt_speedup(speedup)})"
 
 
+def fmt_timing_point_cell(
+    point: TimingPoint | None,
+    *,
+    n_jobs: int,
+    baseline_duration_s: float | None,
+) -> str:
+    if point is None:
+        return fmt_timing_cell(
+            None, n_jobs=n_jobs, baseline_duration_s=baseline_duration_s
+        )
+    if point.error == "interrupted":
+        return "interrupted"
+    if point.error is not None:
+        return "failed"
+    return fmt_timing_cell(
+        point.duration_s,
+        n_jobs=n_jobs,
+        baseline_duration_s=baseline_duration_s,
+    )
+
+
 def measured_n_jobs_values(runs: list[RunAnalysis]) -> list[int]:
-    return sorted({n_jobs for run in runs for n_jobs, _ in run.timing_points})
+    return sorted({point.n_jobs for run in runs for point in run.timing_points})
 
 
 def n_jobs_headers(n_jobs_values: list[int]) -> list[str]:
@@ -524,16 +558,22 @@ def timing_columns(
     *,
     bold_n_jobs: set[int] | None = None,
 ) -> list[str]:
-    timings_by_n_jobs = dict(run.timing_points)
+    timings_by_n_jobs = {point.n_jobs: point for point in run.timing_points}
     bold_n_jobs = bold_n_jobs or set()
     columns = []
     for n_jobs in n_jobs_values:
-        cell = fmt_timing_cell(
-            timings_by_n_jobs.get(n_jobs),
+        point = timings_by_n_jobs.get(n_jobs)
+        cell = fmt_timing_point_cell(
+            point,
             n_jobs=n_jobs,
             baseline_duration_s=run.baseline_duration_s,
         )
-        if n_jobs in bold_n_jobs and timings_by_n_jobs.get(n_jobs) is not None:
+        if (
+            n_jobs in bold_n_jobs
+            and point is not None
+            and point.error is None
+            and point.duration_s is not None
+        ):
             cell = f"**{cell}**"
         columns.append(cell)
     return columns
@@ -588,12 +628,18 @@ def fastest_group_bold_n_jobs(
     for group in complete_pixi_environment_groups(runs):
         winner: tuple[float, int, int] | None = None
         for row_index in group:
-            timings_by_n_jobs = dict(runs[row_index].timing_points)
+            timings_by_n_jobs = {
+                point.n_jobs: point for point in runs[row_index].timing_points
+            }
             for n_jobs in n_jobs_values:
-                duration = timings_by_n_jobs.get(n_jobs)
-                if duration is None:
+                point = timings_by_n_jobs.get(n_jobs)
+                if (
+                    point is None
+                    or point.error is not None
+                    or point.duration_s is None
+                ):
                     continue
-                candidate = (duration, row_index, n_jobs)
+                candidate = (point.duration_s, row_index, n_jobs)
                 if winner is None or candidate < winner:
                     winner = candidate
         if winner is not None:
@@ -606,14 +652,12 @@ def report_full_results_table(
     runs: list[RunAnalysis],
     results_dir: Path,
 ) -> list[str]:
-    successful = [
-        run for run in sorted(runs, key=lambda item: item.sort_key) if not run.failed
-    ]
-    if not successful:
+    ordered_runs = sorted(runs, key=lambda item: item.sort_key)
+    if not ordered_runs:
         return []
 
-    n_jobs_values = measured_n_jobs_values(successful)
-    bold_by_run = fastest_group_bold_n_jobs(successful, n_jobs_values)
+    n_jobs_values = measured_n_jobs_values(ordered_runs)
+    bold_by_run = fastest_group_bold_n_jobs(ordered_runs, n_jobs_values)
     rows = [
         [
             *run_config_columns(run),
@@ -624,7 +668,7 @@ def report_full_results_table(
             ),
             run_reference(run, results_dir),
         ]
-        for index, run in enumerate(successful)
+        for index, run in enumerate(ordered_runs)
     ]
 
     return [
@@ -674,18 +718,7 @@ def report_hardware(
 
     if not successful:
         lines.append("No successful runs for this hardware.")
-        if failed:
-            lines.extend(["", "#### Failed setups", ""])
-            lines.append(
-                md_table(
-                    [*RUN_CONFIG_HEADERS, "Results file"],
-                    [[*run_config_columns(run), results_file_link(
-                        run.results_file, results_dir, text=run.results_file
-                    )] for run in failed],
-                )
-            )
         lines.append("")
-        return lines
 
     details_body = report_full_results_table(runs, results_dir)
     if details_body:

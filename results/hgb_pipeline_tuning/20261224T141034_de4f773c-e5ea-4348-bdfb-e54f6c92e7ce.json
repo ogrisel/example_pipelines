@@ -8,28 +8,28 @@
     "random_state": 42,
     "script": "hgb_pipeline_tuning.py"
   },
-  "completed_at": "2026-12-24T08:42:51.063543+00:00",
-  "recorded_at": "2026-12-24T08:38:49.621022+00:00",
-  "results_file": "20261224T083849_a2b2b239-31dc-4a81-811d-3baa245eca84.json",
+  "completed_at": "2026-12-24T14:13:07.739188+00:00",
+  "recorded_at": "2026-12-24T14:10:34.707556+00:00",
+  "results_file": "20261224T141034_de4f773c-e5ea-4348-bdfb-e54f6c92e7ce.json",
   "run": {
     "array_api_namespace": "numpy",
     "device": "cpu",
-    "joblib_backend": "threading",
+    "joblib_backend": "loky",
     "max_n_workers": 1
   },
-  "run_id": "a2b2b239-31dc-4a81-811d-3baa245eca84",
+  "run_id": "de4f773c-e5ea-4348-bdfb-e54f6c92e7ce",
   "system": {
     "cpu": {
       "architecture": "x86_64",
-      "logical_cores": 4,
+      "logical_cores": 64,
       "manufacturer": "GenuineIntel",
-      "model": "Intel(R) Xeon(R) Processor",
-      "physical_cores": 4
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
     },
     "os": {
       "family": "Linux",
-      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
-      "version": "6.12.120+"
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
     },
     "packages": {
       "joblib": {
@@ -72,24 +72,24 @@
       {
         "architecture": "SkylakeX",
         "internal_api": "openblas",
-        "num_threads": 4,
-        "prefix": "libscipy_openblas",
-        "threading_layer": "pthreads",
-        "user_api": "blas",
-        "version": "0.3.31.dev"
-      },
-      {
-        "architecture": "SkylakeX",
-        "internal_api": "openblas",
-        "num_threads": 4,
+        "num_threads": 64,
         "prefix": "libscipy_openblas",
         "threading_layer": "pthreads",
         "user_api": "blas",
         "version": "0.3.34.237.2"
       },
       {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      },
+      {
         "internal_api": "openmp",
-        "num_threads": 4,
+        "num_threads": 64,
         "prefix": "libgomp",
         "user_api": "openmp",
         "version": null
@@ -99,27 +99,59 @@
   "timings": [
     {
       "best_r2": 0.5478467695012866,
-      "duration_s": 85.23134469985962,
+      "duration_s": 54.63766043100259,
       "error": null,
       "n_jobs": 1,
-      "recorded_at": "2026-12-24T08:38:49.625205+00:00",
+      "recorded_at": "2026-12-24T14:10:34.715506+00:00",
       "speedup": 1.0
     },
     {
       "best_r2": 0.5478467695012866,
-      "duration_s": 85.13380765914917,
+      "duration_s": 29.770007561997772,
       "error": null,
       "n_jobs": 2,
-      "recorded_at": "2026-12-24T08:40:14.870901+00:00",
-      "speedup": 1.0011456910408725
+      "recorded_at": "2026-12-24T14:11:30.574674+00:00",
+      "speedup": 1.8353257155617606
     },
     {
       "best_r2": 0.5478467695012866,
-      "duration_s": 71.04429316520691,
+      "duration_s": 16.74339195200082,
       "error": null,
       "n_jobs": 4,
-      "recorded_at": "2026-12-24T08:41:40.019173+00:00",
-      "speedup": 1.199693049259594
+      "recorded_at": "2026-12-24T14:12:02.108619+00:00",
+      "speedup": 3.2632372572794868
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 11.431120100998669,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T14:12:20.616522+00:00",
+      "speedup": 4.779729365823846
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 8.966762968000694,
+      "error": null,
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T14:12:33.928546+00:00",
+      "speedup": 6.093353936753506
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 9.182955696000136,
+      "error": null,
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T14:12:44.815443+00:00",
+      "speedup": 5.949899165341871
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 9.494943164001597,
+      "error": null,
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T14:12:56.061779+00:00",
+      "speedup": 5.754395733315355
     }
   ]
 }
