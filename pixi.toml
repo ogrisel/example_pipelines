@@ -39,6 +39,9 @@ uv = "*"
 [feature.freethreading.tasks]
 custom-deps = "uv pip install --system --python python $CUSTOM_DEPS"
 
+[feature.cpython-pr163289.target.linux-64.activation]
+scripts = ["cpython-pr163289/activate.sh"]
+
 # ---------------------------------------------------------------------------
 # Development versions of joblib and threadpoolctl, used in all environments:
 # - joblib: https://github.com/joblib/joblib/pull/1871
@@ -69,6 +72,36 @@ branch = "312-revisions-for-joblib"
 version = "3.9.0.dev0"
 build = { backend = { name = "pixi-build-python", version = "*" } }
 host-dependencies = { flit-core = ">=3.2,<5" }
+
+# Patched scikit-learn with warning-filter handling from ogrisel/scikit-learn
+# branch fix/parallel-warning-filters-threads (adapted from PR #35090).
+# These features are included only in free-threading environments.
+[feature.fork-sklearn-conda.target.linux-64.dependencies.scikit-learn]
+git = "https://github.com/ogrisel/scikit-learn.git"
+branch = "fix/parallel-warning-filters-threads"
+
+[feature.fork-sklearn-conda.target.linux-64.dependencies.scikit-learn.package]
+version = "1.11.dev0"
+host-dependencies = { python-freethreading = "3.14.*", uv = "*", meson-python = "*", cython = ">=3.1.2,<3.2.6", numpy = "*", scipy = "*" }
+run-dependencies = { python-freethreading = "3.14.*", numpy = ">=1.26.3", scipy = ">=1.12.0", joblib = ">=1.4.0", threadpoolctl = ">=3.5.0", narwhals = ">=2.0.1" }
+
+[feature.fork-sklearn-conda.target.linux-64.dependencies.scikit-learn.package.build]
+backend = { name = "pixi-build-python", version = "*" }
+
+[feature.fork-sklearn-conda.target.linux-64.dependencies.scikit-learn.package.build.config]
+compilers = ["c", "cxx"]
+noarch = false
+
+[feature.fork-sklearn-pypi.target.linux-64.dependencies]
+gcc = "*"
+gxx = "*"
+gfortran = "*"
+meson = "*"
+ninja = "*"
+pkg-config = "*"
+
+[feature.fork-sklearn-pypi.target.linux-64.pypi-dependencies]
+scikit-learn = { git = "https://github.com/ogrisel/scikit-learn.git", branch = "fix/parallel-warning-filters-threads" }
 
 # ---------------------------------------------------------------------------
 # PyPI-only environment: scientific stack from PyPI.
@@ -215,22 +248,22 @@ mkl-tbb-freethreading-loky = "python regression_pipeline_tuning.py --joblib-back
 
 [environments]
 pypi-gil = { features = ["pypi-deps", "git-pypi-deps", "gil", "pypi-gil"], no-default-feature = true, solve-group = "pypi-gil" }
-pypi-freethreading = { features = ["pypi-deps", "git-pypi-deps", "freethreading", "pypi-ft"], no-default-feature = true }
+pypi-freethreading = { features = ["pypi-deps", "git-pypi-deps", "freethreading", "cpython-pr163289", "pypi-ft", "fork-sklearn-pypi"], no-default-feature = true }
 
 openblas-pthreads-gil = { features = ["openblas-pthreads-deps", "git-conda-deps", "gil", "openblas-pthreads-gil"], no-default-feature = true, solve-group = "openblas-pthreads-gil" }
-openblas-pthreads-freethreading = { features = ["openblas-pthreads-deps", "git-conda-deps", "freethreading", "openblas-pthreads-ft"], no-default-feature = true }
+openblas-pthreads-freethreading = { features = ["openblas-pthreads-deps", "git-conda-deps", "freethreading", "cpython-pr163289", "openblas-pthreads-ft", "fork-sklearn-conda"], no-default-feature = true }
 
 openblas-openmp-gil = { features = ["openblas-openmp-deps", "git-conda-deps", "gil", "openblas-openmp-gil"], no-default-feature = true, solve-group = "openblas-openmp-gil" }
-openblas-openmp-freethreading = { features = ["openblas-openmp-deps", "git-conda-deps", "freethreading", "openblas-openmp-ft"], no-default-feature = true }
+openblas-openmp-freethreading = { features = ["openblas-openmp-deps", "git-conda-deps", "freethreading", "cpython-pr163289", "openblas-openmp-ft", "fork-sklearn-conda"], no-default-feature = true }
 
 newaccelerate-gil = { features = ["newaccelerate-deps", "git-conda-deps", "gil", "newaccelerate-gil"], no-default-feature = true, solve-group = "newaccelerate-gil" }
-newaccelerate-freethreading = { features = ["newaccelerate-deps", "git-conda-deps", "freethreading", "newaccelerate-ft"], no-default-feature = true }
+newaccelerate-freethreading = { features = ["newaccelerate-deps", "git-conda-deps", "freethreading", "newaccelerate-ft", "fork-sklearn-conda"], no-default-feature = true }
 
 mkl-gil = { features = ["mkl-deps", "git-conda-deps", "gil", "mkl-gil"], no-default-feature = true, solve-group = "mkl-gil" }
-mkl-freethreading = { features = ["mkl-deps", "git-conda-deps", "freethreading", "mkl-ft"], no-default-feature = true }
+mkl-freethreading = { features = ["mkl-deps", "git-conda-deps", "freethreading", "cpython-pr163289", "mkl-ft", "fork-sklearn-conda"], no-default-feature = true }
 
 mkl-tbb-gil = { features = ["mkl-tbb-deps", "git-conda-deps", "gil", "mkl-tbb-gil"], no-default-feature = true, solve-group = "mkl-tbb-gil" }
-mkl-tbb-freethreading = { features = ["mkl-tbb-deps", "git-conda-deps", "freethreading", "mkl-tbb-ft"], no-default-feature = true }
+mkl-tbb-freethreading = { features = ["mkl-tbb-deps", "git-conda-deps", "freethreading", "cpython-pr163289", "mkl-tbb-ft", "fork-sklearn-conda"], no-default-feature = true }
 
 # ---------------------------------------------------------------------------
 # Run all benchmark tasks that are compatible with the host platform.

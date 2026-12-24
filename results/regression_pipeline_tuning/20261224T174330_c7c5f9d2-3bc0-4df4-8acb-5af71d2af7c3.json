@@ -1,0 +1,152 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T17:44:38.138652+00:00",
+  "recorded_at": "2026-12-24T17:43:30.439773+00:00",
+  "results_file": "20261224T174330_c7c5f9d2-3bc0-4df4-8acb-5af71d2af7c3.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "threading",
+    "max_n_workers": 1
+  },
+  "run_id": "c7c5f9d2-3bc0-4df4-8acb-5af71d2af7c3",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 64,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "pypi.org",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "pypi.org",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "pypi.org",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "pypi.org",
+        "version": "1.11.dev0"
+      },
+      "scipy": {
+        "channel": "pypi.org",
+        "version": "1.18.1"
+      },
+      "threadpoolctl": {
+        "channel": "pypi.org",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "pypi-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.11 free-threading build (main, Dec 24 2026, 17:34:55) [GCC 16.2.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 10.815505404996657,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T17:43:30.444942+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 6.084287044999655,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T17:43:42.286558+00:00",
+      "speedup": 1.7776126150861558
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 3.6925053259983542,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T17:43:49.463654+00:00",
+      "speedup": 2.929042601197179
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 5.499612357998558,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T17:43:54.201602+00:00",
+      "speedup": 1.9665941344514473
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 7.781058660999406,
+      "error": null,
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T17:44:00.798596+00:00",
+      "speedup": 1.3899786489474304
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 11.672962869000912,
+      "error": null,
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T17:44:09.685761+00:00",
+      "speedup": 0.9265432886554152
+    },
+    {
+      "best_r2": 0.8654159704844157,
+      "duration_s": 14.43976973700046,
+      "error": null,
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T17:44:22.521712+00:00",
+      "speedup": 0.7490081630098996
+    }
+  ]
+}
