@@ -1,0 +1,120 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T08:32:04.998698+00:00",
+  "recorded_at": "2026-12-24T08:31:40.604089+00:00",
+  "results_file": "20261224T083140_a1a6bf30-d0c7-4a78-9793-5373b74359f5.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "loky",
+    "max_n_workers": 1
+  },
+  "run_id": "a1a6bf30-d0c7-4a78-9793-5373b74359f5",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 4,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) Processor",
+      "physical_cores": 4
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-6.12.120+-x86_64-with-glibc2.39",
+      "version": "6.12.120+"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "pypi.org",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "pypi.org",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "pypi.org",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "pypi.org",
+        "version": "1.10.0"
+      },
+      "scipy": {
+        "channel": "pypi.org",
+        "version": "1.18.1"
+      },
+      "threadpoolctl": {
+        "channel": "pypi.org",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "pypi-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.11 free-threading build | packaged by conda-forge | (main, Dec  9 2026, 01:08:27) [GCC 15.3.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 4,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 10.732357263565063,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T08:31:40.608366+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 7.816801309585571,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T08:31:51.813927+00:00",
+      "speedup": 1.3729858081980681
+    },
+    {
+      "best_r2": 0.8654159704844157,
+      "duration_s": 4.795422792434692,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T08:32:00.203232+00:00",
+      "speedup": 2.2380419262502858
+    }
+  ]
+}
