@@ -432,17 +432,6 @@ def fmt_ratio(value: float | None) -> str:
     return f"{value:.2f}"
 
 
-def fmt_duration_at_n_jobs(
-    duration_s: float | None,
-    n_jobs: int | None,
-) -> str:
-    if duration_s is None:
-        return "n/a"
-    if n_jobs is None:
-        return fmt_seconds(duration_s)
-    return f"{fmt_seconds(duration_s)} @ n_jobs={n_jobs}"
-
-
 def faster_label(
     left: float,
     right: float,
@@ -455,20 +444,6 @@ def faster_label(
     if left < right:
         return f"{left_name} {right / left:.2f}x faster"
     return f"{right_name} {left / right:.2f}x faster"
-
-
-def better_scaling_label(
-    left: float,
-    right: float,
-    *,
-    left_name: str,
-    right_name: str,
-) -> str:
-    if left == right:
-        return "tie"
-    if left > right:
-        return f"{left_name} {left / right:.2f}x better"
-    return f"{right_name} {right / left:.2f}x better"
 
 
 def duration_delta_pct(reference_s: float, candidate_s: float) -> float:
@@ -489,29 +464,6 @@ def md_table(headers: list[str], rows: list[list[str]]) -> str:
     for row in rows:
         lines.append("| " + " | ".join(md_cell(cell) for cell in row) + " |")
     return "\n".join(lines)
-
-
-def metric_verdict(
-    gil_value: float | None,
-    ft_value: float | None,
-    *,
-    lower_is_better: bool,
-) -> str:
-    if gil_value is None or ft_value is None:
-        return "n/a"
-    if lower_is_better:
-        return faster_label(
-            gil_value,
-            ft_value,
-            left_name="gil",
-            right_name="no-gil",
-        )
-    return better_scaling_label(
-        gil_value,
-        ft_value,
-        left_name="gil",
-        right_name="no-gil",
-    )
 
 
 def results_file_href(results_file: str, results_dir: Path) -> str:
@@ -579,96 +531,52 @@ def gil_comparison_to_dict(comparison: GilComparison) -> dict:
 
 def gil_comparison_rows(
     comparison: GilComparison,
-) -> tuple[list[list[str]], dict[str, int], dict[str, int]] | None:
+    n_jobs_values: list[int],
+) -> list[list[str]]:
     gil = comparison.gil_run
     ft = comparison.freethreading_run
     assert gil is not None and ft is not None
 
-    gil_wins = {"baseline": 0, "best": 0, "peak_speedup": 0, "speedup_at_max": 0}
-    ft_wins = dict(gil_wins)
-
-    if gil.failed or ft.failed:
-        if gil.failed and ft.failed:
-            status = "both variants failed"
-        else:
-            gil_status = "failed" if gil.failed else "ok"
-            ft_status = "failed" if ft.failed else "ok"
-            status = f"incomplete pair (gil={gil_status}, no-gil={ft_status})"
-        return (
-            [[comparison.key.label(), status, "n/a", "n/a", "n/a"]],
-            gil_wins,
-            ft_wins,
+    label = comparison.key.label()
+    gil_timings = dict(gil.timing_points)
+    ft_timings = dict(ft.timing_points)
+    verdicts = [
+        faster_label(
+            gil_timings[n_jobs],
+            ft_timings[n_jobs],
+            left_name="gil",
+            right_name="no-gil",
         )
-
-    metrics = [
-        (
-            "single-thread baseline",
-            gil.baseline_duration_s,
-            ft.baseline_duration_s,
-            lambda value: fmt_seconds(value),
-            True,
-            "baseline",
-        ),
-        (
-            "best duration",
-            gil.best_duration_s,
-            ft.best_duration_s,
-            lambda value, run: fmt_duration_at_n_jobs(value, run.best_n_jobs),
-            True,
-            "best",
-        ),
-        (
-            "peak speedup",
-            gil.peak_speedup,
-            ft.peak_speedup,
-            lambda value, run: (
-                f"{fmt_speedup(value)} "
-                f"({fmt_duration_at_n_jobs(run.peak_duration_s, run.peak_speedup_n_jobs)})"
-            ),
-            False,
-            "peak_speedup",
-        ),
-        (
-            "speedup at max cores",
-            gil.speedup_at_max_n_jobs,
-            ft.speedup_at_max_n_jobs,
-            lambda value, run: (
-                f"{fmt_speedup(value)} "
-                f"({fmt_duration_at_n_jobs(run.max_duration_s, run.max_n_jobs)})"
-            ),
-            False,
-            "speedup_at_max",
-        ),
+        if n_jobs in gil_timings and n_jobs in ft_timings
+        else "n/a"
+        for n_jobs in n_jobs_values
     ]
+    return [
+        [label, f"{name} (failed)" if run.failed else name, *timing_columns(run, n_jobs_values)]
+        for name, run in (("gil", gil), ("no-gil", ft))
+    ] + [[label, "verdict", *verdicts]]
 
-    rows = []
-    for label, gil_value, ft_value, fmt_fn, lower_is_better, win_key in metrics:
-        if label == "single-thread baseline":
-            gil_text = fmt_fn(gil_value) if gil_value is not None else "n/a"
-            ft_text = fmt_fn(ft_value) if ft_value is not None else "n/a"
-        else:
-            gil_text = fmt_fn(gil_value, gil) if gil_value is not None else "n/a"
-            ft_text = fmt_fn(ft_value, ft) if ft_value is not None else "n/a"
-        verdict = metric_verdict(
-            gil_value,
-            ft_value,
-            lower_is_better=lower_is_better,
-        )
-        rows.append([comparison.key.label(), label, gil_text, ft_text, verdict])
 
-        if gil_value is None or ft_value is None:
-            continue
-        if lower_is_better:
-            if gil_value < ft_value:
-                gil_wins[win_key] += 1
-            elif gil_value > ft_value:
-                ft_wins[win_key] += 1
-        elif gil_value > ft_value:
-            gil_wins[win_key] += 1
-        elif gil_value < ft_value:
-            ft_wins[win_key] += 1
-
-    return rows, gil_wins, ft_wins
+def gil_win_rows(
+    comparisons: list[GilComparison],
+    n_jobs_values: list[int],
+) -> list[list[str]]:
+    gil_wins: dict[int, int] = {}
+    ft_wins: dict[int, int] = {}
+    for comparison in comparisons:
+        gil_timings = dict(comparison.gil_run.timing_points)
+        ft_timings = dict(comparison.freethreading_run.timing_points)
+        for n_jobs in gil_timings.keys() & ft_timings.keys():
+            gil_wins.setdefault(n_jobs, 0)
+            ft_wins.setdefault(n_jobs, 0)
+            if gil_timings[n_jobs] < ft_timings[n_jobs]:
+                gil_wins[n_jobs] += 1
+            elif gil_timings[n_jobs] > ft_timings[n_jobs]:
+                ft_wins[n_jobs] += 1
+    return [
+        ["gil", *[str(gil_wins.get(n_jobs, "n/a")) for n_jobs in n_jobs_values]],
+        ["no-gil", *[str(ft_wins.get(n_jobs, "n/a")) for n_jobs in n_jobs_values]],
+    ]
 
 
 def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
@@ -687,49 +595,32 @@ def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
     if not comparisons:
         return []
 
+    n_jobs_values = successful_n_jobs_values(runs)
     lines = ["#### GIL vs free-threading comparisons", ""]
     if not paired:
         lines.append("No complete gil/no-gil pairs found for this hardware.")
         lines.append("")
     else:
-        comparison_rows: list[list[str]] = []
-        total_gil_wins = {"baseline": 0, "best": 0, "peak_speedup": 0, "speedup_at_max": 0}
-        total_ft_wins = dict(total_gil_wins)
-
-        for comparison in paired:
-            result = gil_comparison_rows(comparison)
-            assert result is not None
-            rows, gil_wins, ft_wins = result
-            comparison_rows.extend(rows)
-            for key in total_gil_wins:
-                total_gil_wins[key] += gil_wins[key]
-                total_ft_wins[key] += ft_wins[key]
-
-        lines.append(
-            md_table(
-                ["Stack / backend", "Metric", "GIL", "No-GIL", "Verdict"],
-                comparison_rows,
-            )
-        )
-        lines.append("")
-        lines.append("##### Summary across paired stacks")
-        lines.append("")
-        lines.append(
-            md_table(
-                ["Metric", "GIL wins", "No-GIL wins"],
-                [
-                    ["single-thread baseline", str(total_gil_wins["baseline"]), str(total_ft_wins["baseline"])],
-                    ["best duration", str(total_gil_wins["best"]), str(total_ft_wins["best"])],
-                    ["peak speedup", str(total_gil_wins["peak_speedup"]), str(total_ft_wins["peak_speedup"])],
+        lines.extend(
+            [
+                md_table(
+                    ["Stack / backend", "GIL", *timing_headers(n_jobs_values)],
                     [
-                        "speedup at max cores",
-                        str(total_gil_wins["speedup_at_max"]),
-                        str(total_ft_wins["speedup_at_max"]),
+                        row
+                        for comparison in paired
+                        for row in gil_comparison_rows(comparison, n_jobs_values)
                     ],
-                ],
-            )
+                ),
+                "",
+                "##### Number of paired stacks where each variant is faster",
+                "",
+                md_table(
+                    ["GIL", *timing_headers(n_jobs_values)],
+                    gil_win_rows(paired, n_jobs_values),
+                ),
+                "",
+            ]
         )
-        lines.append("")
 
     if partial:
         lines.append("##### Incomplete pairs (missing counterpart)")
@@ -746,11 +637,18 @@ def report_gil_comparisons(runs: list[RunAnalysis]) -> list[str]:
                     missing,
                     present.setup.pixi_environment or "unknown",
                     status,
+                    *timing_columns(present, n_jobs_values),
                 ]
             )
         lines.append(
             md_table(
-                ["Stack / backend", "Missing", "Present environment", "Status"],
+                [
+                    "Stack / backend",
+                    "Missing",
+                    "Present environment",
+                    "Status",
+                    *timing_headers(n_jobs_values),
+                ],
                 partial_rows,
             )
         )
@@ -849,27 +747,6 @@ def md_details(summary: str, body_lines: list[str]) -> list[str]:
 TOP_N = 3
 
 
-@dataclass(frozen=True)
-class SlowestTiming:
-    run: RunAnalysis
-    n_jobs: int
-    duration_s: float
-
-
-def collect_slowest_timings(
-    runs: list[RunAnalysis],
-    *,
-    limit: int = TOP_N,
-) -> list[SlowestTiming]:
-    points = [
-        SlowestTiming(run=run, n_jobs=n_jobs, duration_s=duration_s)
-        for run in runs
-        if not run.failed
-        for n_jobs, duration_s in run.timing_points
-    ]
-    return sorted(points, key=lambda point: point.duration_s, reverse=True)[:limit]
-
-
 def top_runs(
     runs: list[RunAnalysis],
     key,
@@ -880,7 +757,7 @@ def top_runs(
     return sorted(runs, key=key, reverse=reverse)[:limit]
 
 
-def absolute_speed_row(
+def timed_run_row(
     rank: int,
     run: RunAnalysis,
     results_dir: Path,
@@ -905,25 +782,9 @@ def scalability_row(
         f"#{rank}",
         *run_config_columns(run),
         fmt_blas(run.blas),
-        fmt_speedup(run.peak_speedup),
         fmt_ratio(run.parallel_efficiency_at_peak),
-        fmt_duration_at_n_jobs(run.peak_duration_s, run.peak_speedup_n_jobs),
         *timing_columns(run, n_jobs_values),
         run_reference(run, results_dir),
-    ]
-
-
-def slowest_timing_row(
-    rank: int,
-    point: SlowestTiming,
-    results_dir: Path,
-) -> list[str]:
-    return [
-        f"#{rank}",
-        *run_config_columns(point.run),
-        fmt_blas(point.run.blas),
-        fmt_duration_at_n_jobs(point.duration_s, point.n_jobs),
-        run_reference(point.run, results_dir),
     ]
 
 
@@ -938,10 +799,6 @@ def problematic_row(
         *run_config_columns(run),
         fmt_blas(run.blas),
         *timing_columns(run, n_jobs_values),
-        f"{fmt_speedup(run.peak_speedup)} "
-        f"({fmt_duration_at_n_jobs(run.peak_duration_s, run.peak_speedup_n_jobs)})",
-        f"{fmt_speedup(run.speedup_at_max_n_jobs)} "
-        f"({fmt_duration_at_n_jobs(run.max_duration_s, run.max_n_jobs)})",
         f"{fmt_ratio(run.slowdown_at_max)}x",
         fmt_ratio(run.parallel_efficiency_at_max),
         run_reference(run, results_dir),
@@ -992,7 +849,7 @@ def report_hardware(
     n_jobs_values = successful_n_jobs_values(successful)
 
     absolute_rows = [
-        absolute_speed_row(rank, run, results_dir, n_jobs_values)
+        timed_run_row(rank, run, results_dir, n_jobs_values)
         for rank, run in enumerate(
             top_runs(
                 successful,
@@ -1003,8 +860,15 @@ def report_hardware(
     ]
 
     slowest_rows = [
-        slowest_timing_row(rank, point, results_dir)
-        for rank, point in enumerate(collect_slowest_timings(successful), start=1)
+        timed_run_row(rank, run, results_dir, n_jobs_values)
+        for rank, run in enumerate(
+            top_runs(
+                successful,
+                lambda item: max(duration_s for _, duration_s in item.timing_points),
+                reverse=True,
+            ),
+            start=1,
+        )
     ]
 
     scalability_rows = [
@@ -1045,7 +909,13 @@ def report_hardware(
             "#### Slowest (absolute duration at any n_jobs)",
             "",
             md_table(
-                ["Rank", *RUN_CONFIG_HEADERS, "BLAS", "Duration", "Run"],
+                [
+                    "Rank",
+                    *RUN_CONFIG_HEADERS,
+                    "BLAS",
+                    *timing_headers(n_jobs_values),
+                    "Run",
+                ],
                 slowest_rows,
             ),
             "",
@@ -1056,9 +926,7 @@ def report_hardware(
                     "Rank",
                     *RUN_CONFIG_HEADERS,
                     "BLAS",
-                    "Speedup",
                     "Parallel efficiency",
-                    "Duration",
                     *timing_headers(n_jobs_values),
                     "Run",
                 ],
@@ -1077,8 +945,6 @@ def report_hardware(
                     *RUN_CONFIG_HEADERS,
                     "BLAS",
                     *timing_headers(n_jobs_values),
-                    "Peak speedup",
-                    "Speedup @ max",
                     "Slowdown @ max",
                     "Max-core efficiency",
                     "Run",
