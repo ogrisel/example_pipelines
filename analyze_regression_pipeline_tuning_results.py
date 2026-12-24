@@ -836,13 +836,13 @@ def report_hardware(
         return lines
 
     rankings = {
-        "Most efficient (absolute speed)": top_runs(
+        "Fastest (absolute duration at best n_jobs)": top_runs(
             successful,
             lambda item: item.best_duration_s or float("inf"),
         ),
-        "Slowest (absolute duration at any n_jobs)": top_runs(
+        "Slowest (absolute duration at best n_jobs)": top_runs(
             successful,
-            lambda item: max(duration_s for _, duration_s in item.timing_points),
+            lambda item: item.best_duration_s or float("-inf"),
             reverse=True,
         ),
         "Best scalability": top_runs(
