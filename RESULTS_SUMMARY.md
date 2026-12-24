@@ -4,7 +4,7 @@ Speedups (in parentheses) are relative to `n_jobs=1`. The bold cell marks the si
 
 ## Nystroem + RidgeCV pipeline (BLAS-heavy)
 
-Loaded 46 result file(s) from `results/regression_pipeline_tuning`, kept 36 after deduplicating 10 older run(s) with the same hardware/setup.
+Loaded 66 result file(s) from `results/regression_pipeline_tuning`, kept 36 after deduplicating 30 older run(s) with the same hardware/setup.
 
 ### Apple M4 (arm64, 10 logical cores)
 
@@ -48,33 +48,33 @@ Runs: 20 total, 20 successful, 0 failed
 
 | Pixi env | Joblib backend | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=16` | `n_jobs=32` | `n_jobs=64` | Run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| mkl-freethreading | loky | 7.68s | 4.66s (1.65x) | 2.79s (2.75x) | 1.99s (3.85x) | 1.64s (4.67x) | 1.53s (5.01x) | 2.04s (3.76x) | [6d9c4f8f-afcc-4183-8912-f8ce2545fe27](results/regression_pipeline_tuning/20261224T160545_6d9c4f8f-afcc-4183-8912-f8ce2545fe27.json) |
-| mkl-freethreading | threading | 7.79s | 4.99s (1.56x) | 3.21s (2.43x) | 4.99s (1.56x) | 6.58s (1.18x) | interrupted | interrupted | [39c23f5d-6103-4986-a0f8-88709852b1fd](results/regression_pipeline_tuning/20261224T160447_39c23f5d-6103-4986-a0f8-88709852b1fd.json) |
-| mkl-gil | loky | 6.83s | 4.19s (1.63x) | 2.60s (2.63x) | 1.77s (3.86x) | 1.40s (4.89x) | **1.34s (5.11x)** | 1.67s (4.09x) | [577acb6d-92bc-4c9f-b53a-cfeb492dadda](results/regression_pipeline_tuning/20261224T135819_577acb6d-92bc-4c9f-b53a-cfeb492dadda.json) |
-| mkl-gil | threading | 6.86s | 6.43s (1.07x) | 7.41s (0.93x) | 9.28s (0.74x) | 9.94s (0.69x) | 10.27s (0.67x) | 8.56s (0.80x) | [c90ef7b6-8541-476a-976e-7addd754e437](results/regression_pipeline_tuning/20261224T135713_c90ef7b6-8541-476a-976e-7addd754e437.json) |
-| mkl-tbb-freethreading | loky | 8.07s | 4.98s (1.62x) | 3.09s (2.61x) | 2.16s (3.74x) | 1.88s (4.30x) | 1.89s (4.28x) | 2.19s (3.68x) | [a7ebf5e8-7c48-484d-a873-9cc8b0ea441e](results/regression_pipeline_tuning/20261224T160721_a7ebf5e8-7c48-484d-a873-9cc8b0ea441e.json) |
-| mkl-tbb-freethreading | threading | 8.16s | 5.36s (1.52x) | 3.66s (2.23x) | 5.79s (1.41x) | 6.75s (1.21x) | interrupted | interrupted | [045de45b-fe27-44e0-ae98-a2689cdd2898](results/regression_pipeline_tuning/20261224T160619_045de45b-fe27-44e0-ae98-a2689cdd2898.json) |
-| mkl-tbb-gil | loky | 7.25s | 4.48s (1.62x) | 2.73s (2.65x) | 1.94s (3.73x) | 1.58s (4.58x) | **1.57s (4.61x)** | 1.88s (3.85x) | [b2fda5d6-cff2-4727-8861-54930f3d2a09](results/regression_pipeline_tuning/20261224T140126_b2fda5d6-cff2-4727-8861-54930f3d2a09.json) |
-| mkl-tbb-gil | threading | 7.29s | 6.76s (1.08x) | 7.67s (0.95x) | 9.17s (0.80x) | 10.08s (0.72x) | 9.58s (0.76x) | 8.95s (0.81x) | [35358399-0355-4ef5-8904-3e647d868c22](results/regression_pipeline_tuning/20261224T140020_35358399-0355-4ef5-8904-3e647d868c22.json) |
-| openblas-openmp-freethreading | loky | 9.59s | 6.10s (1.57x) | 3.74s (2.57x) | 2.49s (3.85x) | 1.88s (5.09x) | 1.78s (5.39x) | 2.00s (4.78x) | [36d9a5a8-2074-4ef7-a997-d9ca5478fb22](results/regression_pipeline_tuning/20261224T160407_36d9a5a8-2074-4ef7-a997-d9ca5478fb22.json) |
-| openblas-openmp-freethreading | threading | 9.86s | 6.60s (1.49x) | 4.14s (2.38x) | 5.38s (1.83x) | 6.54s (1.51x) | interrupted | interrupted | [ed8dbc45-38b4-45e2-89de-cea053cffb35](results/regression_pipeline_tuning/20261224T160258_ed8dbc45-38b4-45e2-89de-cea053cffb35.json) |
-| openblas-openmp-gil | loky | 8.78s | 5.44s (1.61x) | 3.22s (2.72x) | 2.13s (4.11x) | 1.76s (4.98x) | **1.54s (5.69x)** | 1.74s (5.05x) | [a2720310-b278-4e73-9ae6-598be4fce326](results/regression_pipeline_tuning/20261224T135449_a2720310-b278-4e73-9ae6-598be4fce326.json) |
-| openblas-openmp-gil | threading | 8.81s | 9.28s (0.95x) | 8.47s (1.04x) | 8.67s (1.02x) | 9.26s (0.95x) | 9.20s (0.96x) | 8.65s (1.02x) | [f726d76f-f9e8-4a28-9303-0041491b9c7c](results/regression_pipeline_tuning/20261224T135340_f726d76f-f9e8-4a28-9303-0041491b9c7c.json) |
-| openblas-pthreads-freethreading | loky | 9.88s | 5.95s (1.66x) | 3.33s (2.97x) | 2.19s (4.50x) | 1.74s (5.68x) | 1.61s (6.16x) | 2.03s (4.86x) | [d77bdf32-3a5f-4826-98a7-fc6b76a83b17](results/regression_pipeline_tuning/20261224T160219_d77bdf32-3a5f-4826-98a7-fc6b76a83b17.json) |
-| openblas-pthreads-freethreading | threading | 9.73s | 5.43s (1.79x) | 3.56s (2.73x) | 5.05s (1.93x) | 6.54s (1.49x) | interrupted | interrupted | [af35ae8a-8fed-4172-9b56-38d555d5729b](results/regression_pipeline_tuning/20261224T160112_af35ae8a-8fed-4172-9b56-38d555d5729b.json) |
-| openblas-pthreads-gil | loky | 8.94s | 5.15s (1.74x) | 2.96s (3.02x) | 2.11s (4.25x) | 1.59s (5.63x) | **1.49s (6.02x)** | 1.70s (5.27x) | [b92ad885-681f-4583-a4e8-cd8e8e98050b](results/regression_pipeline_tuning/20261224T135119_b92ad885-681f-4583-a4e8-cd8e8e98050b.json) |
-| openblas-pthreads-gil | threading | 8.60s | 7.29s (1.18x) | 7.62s (1.13x) | 8.85s (0.97x) | 9.93s (0.87x) | 9.05s (0.95x) | 8.61s (1.00x) | [72e577a6-0eb7-44dd-87da-ba067f06ac71](results/regression_pipeline_tuning/20261224T135012_72e577a6-0eb7-44dd-87da-ba067f06ac71.json) |
-| pypi-freethreading | loky | 9.54s | 5.86s (1.63x) | 3.36s (2.84x) | 2.23s (4.28x) | 1.73s (5.52x) | 1.65s (5.77x) | 1.98s (4.81x) | [1e0ecdd9-289c-4a7c-afd6-aeb6b7683519](results/regression_pipeline_tuning/20261224T160034_1e0ecdd9-289c-4a7c-afd6-aeb6b7683519.json) |
-| pypi-freethreading | threading | 9.86s | 5.46s (1.81x) | 3.35s (2.95x) | 5.15s (1.91x) | 6.62s (1.49x) | interrupted | interrupted | [59640d13-ff10-41cd-9bed-b9e733db13bd](results/regression_pipeline_tuning/20261224T155926_59640d13-ff10-41cd-9bed-b9e733db13bd.json) |
-| pypi-gil | loky | 8.32s | 4.98s (1.67x) | 3.20s (2.60x) | 2.00s (4.16x) | 1.51s (5.49x) | **1.51s (5.52x)** | 1.67s (4.99x) | [a0a2c704-dc78-4696-a06f-d67d3c60057e](results/regression_pipeline_tuning/20261224T134752_a0a2c704-dc78-4696-a06f-d67d3c60057e.json) |
-| pypi-gil | threading | 8.53s | 7.37s (1.16x) | 7.65s (1.11x) | 8.77s (0.97x) | 11.61s (0.73x) | 9.16s (0.93x) | 8.58s (0.99x) | [c1c6c5b4-59ca-49bc-9cea-d1a6668827c1](results/regression_pipeline_tuning/20261224T134643_c1c6c5b4-59ca-49bc-9cea-d1a6668827c1.json) |
+| mkl-freethreading | loky | 9.01s | 5.48s (1.65x) | 3.32s (2.72x) | 2.26s (3.98x) | 1.86s (4.86x) | 1.74s (5.19x) | 2.24s (4.02x) | [28ac342e-bc7b-486f-839b-f1be0be9b4b9](results/regression_pipeline_tuning/20261224T175505_28ac342e-bc7b-486f-839b-f1be0be9b4b9.json) |
+| mkl-freethreading | threading | 9.23s | 5.63s (1.64x) | 3.67s (2.52x) | 4.99s (1.85x) | 7.50s (1.23x) | 9.16s (1.01x) | interrupted | [b7fb58d9-6981-4203-989a-19506e844f51](results/regression_pipeline_tuning/20261224T175402_b7fb58d9-6981-4203-989a-19506e844f51.json) |
+| mkl-gil | loky | 6.85s | 4.18s (1.64x) | 2.49s (2.75x) | 1.81s (3.79x) | 1.42s (4.83x) | **1.33s (5.14x)** | 1.70s (4.04x) | [f7822afa-bce4-472e-ab82-cd23c7cb7297](results/regression_pipeline_tuning/20261224T175332_f7822afa-bce4-472e-ab82-cd23c7cb7297.json) |
+| mkl-gil | threading | 6.95s | 6.63s (1.05x) | 7.43s (0.93x) | 8.74s (0.80x) | interrupted | interrupted | 8.56s (0.81x) | [789cc67b-abff-49ac-b1f8-35b6a974d3be](results/regression_pipeline_tuning/20261224T175226_789cc67b-abff-49ac-b1f8-35b6a974d3be.json) |
+| mkl-tbb-freethreading | loky | 9.42s | 5.89s (1.60x) | 3.52s (2.68x) | 2.46s (3.84x) | 2.05s (4.59x) | 2.08s (4.52x) | 2.54s (3.70x) | [2c9e0c85-32b6-4d1e-b199-f2fa6d9fa5f3](results/regression_pipeline_tuning/20261224T175825_2c9e0c85-32b6-4d1e-b199-f2fa6d9fa5f3.json) |
+| mkl-tbb-freethreading | threading | 9.60s | 6.01s (1.60x) | 4.02s (2.39x) | 5.19s (1.85x) | 7.40s (1.30x) | 9.21s (1.04x) | 12.40s (0.77x) | [9a817418-2b35-4ce9-a86d-b31a3a2e34f5](results/regression_pipeline_tuning/20261224T175723_9a817418-2b35-4ce9-a86d-b31a3a2e34f5.json) |
+| mkl-tbb-gil | loky | 7.23s | 4.46s (1.62x) | 2.75s (2.63x) | 1.95s (3.70x) | 1.64s (4.40x) | **1.55s (4.65x)** | 1.83s (3.94x) | [d56ed3a9-c85c-4124-8ded-cf76a291492e](results/regression_pipeline_tuning/20261224T175650_d56ed3a9-c85c-4124-8ded-cf76a291492e.json) |
+| mkl-tbb-gil | threading | 7.30s | 6.74s (1.08x) | 7.76s (0.94x) | 9.09s (0.80x) | 9.93s (0.73x) | 9.56s (0.76x) | 8.73s (0.84x) | [83c40cfa-5f7e-474b-8606-79ec2064b89c](results/regression_pipeline_tuning/20261224T175544_83c40cfa-5f7e-474b-8606-79ec2064b89c.json) |
+| openblas-openmp-freethreading | loky | 11.50s | 7.16s (1.61x) | 4.38s (2.63x) | 2.66s (4.32x) | 2.18s (5.27x) | 1.98s (5.82x) | 2.31s (4.98x) | [e25f86ff-e088-43a4-9976-d6f7dd9c7f75](results/regression_pipeline_tuning/20261224T175141_e25f86ff-e088-43a4-9976-d6f7dd9c7f75.json) |
+| openblas-openmp-freethreading | threading | 11.76s | 7.50s (1.57x) | 4.84s (2.43x) | 5.21s (2.26x) | 7.27s (1.62x) | 8.92s (1.32x) | 10.80s (1.09x) | [9ba5ac32-1592-4946-b8af-4d34328c22bf](results/regression_pipeline_tuning/20261224T175036_9ba5ac32-1592-4946-b8af-4d34328c22bf.json) |
+| openblas-openmp-gil | loky | 8.73s | 5.40s (1.61x) | 3.65s (2.39x) | 2.27s (3.84x) | 1.74s (5.03x) | **1.54s (5.68x)** | 1.68s (5.18x) | [ccd33ac0-5fe7-4f47-8148-1d7c92780dd3](results/regression_pipeline_tuning/20261224T175000_ccd33ac0-5fe7-4f47-8148-1d7c92780dd3.json) |
+| openblas-openmp-gil | threading | 8.87s | 7.48s (1.19x) | 8.37s (1.06x) | 8.90s (1.00x) | 9.36s (0.95x) | 9.00s (0.99x) | 8.60s (1.03x) | [a622438d-1992-49d5-b5e0-cc42da1c2e5e](results/regression_pipeline_tuning/20261224T174853_a622438d-1992-49d5-b5e0-cc42da1c2e5e.json) |
+| openblas-pthreads-freethreading | loky | 10.94s | 7.32s (1.49x) | 4.22s (2.59x) | 2.59s (4.22x) | 2.02s (5.41x) | 1.79s (6.12x) | 2.23s (4.90x) | [5ab03a1a-5064-44da-9406-d14c941960b0](results/regression_pipeline_tuning/20261224T174808_5ab03a1a-5064-44da-9406-d14c941960b0.json) |
+| openblas-pthreads-freethreading | threading | 11.07s | 5.90s (1.88x) | 4.09s (2.71x) | 5.96s (1.86x) | 7.48s (1.48x) | 9.15s (1.21x) | 10.14s (1.09x) | [5da3d9fb-187c-45a7-a165-ddd42d92c82d](results/regression_pipeline_tuning/20261224T174706_5da3d9fb-187c-45a7-a165-ddd42d92c82d.json) |
+| openblas-pthreads-gil | loky | 8.70s | 5.25s (1.66x) | 3.22s (2.70x) | 1.97s (4.43x) | 1.54s (5.66x) | **1.48s (5.90x)** | 1.72s (5.06x) | [a8c2ea32-a0d0-4433-a5ab-01c103562f04](results/regression_pipeline_tuning/20261224T174631_a8c2ea32-a0d0-4433-a5ab-01c103562f04.json) |
+| openblas-pthreads-gil | threading | 8.78s | 7.43s (1.18x) | 7.65s (1.15x) | 8.79s (1.00x) | 10.31s (0.85x) | 9.29s (0.95x) | 8.52s (1.03x) | [48491af8-a2a7-46be-90c6-7bf4ce60b961](results/regression_pipeline_tuning/20261224T174523_48491af8-a2a7-46be-90c6-7bf4ce60b961.json) |
+| pypi-freethreading | loky | 10.75s | 7.28s (1.48x) | 3.98s (2.70x) | 2.52s (4.26x) | 2.03s (5.29x) | 1.81s (5.93x) | 2.30s (4.68x) | [43e29cbb-ac83-4c51-8127-8891a649174e](results/regression_pipeline_tuning/20261224T174439_43e29cbb-ac83-4c51-8127-8891a649174e.json) |
+| pypi-freethreading | threading | 10.82s | 6.08s (1.78x) | 3.69s (2.93x) | 5.50s (1.97x) | 7.78s (1.39x) | 11.67s (0.93x) | 14.44s (0.75x) | [c7c5f9d2-3bc0-4df4-8acb-5af71d2af7c3](results/regression_pipeline_tuning/20261224T174330_c7c5f9d2-3bc0-4df4-8acb-5af71d2af7c3.json) |
+| pypi-gil | loky | 8.33s | 5.19s (1.61x) | 3.05s (2.74x) | 1.95s (4.28x) | 1.63s (5.12x) | **1.39s (6.01x)** | 1.69s (4.92x) | [181b0716-7084-4ffa-87a2-761b18094dba](results/regression_pipeline_tuning/20261224T174255_181b0716-7084-4ffa-87a2-761b18094dba.json) |
+| pypi-gil | threading | 8.53s | 7.38s (1.15x) | 7.58s (1.12x) | 8.17s (1.04x) | 9.99s (0.85x) | 9.45s (0.90x) | 8.55s (1.00x) | [458514a2-1ffb-4352-bf95-23112965ef0d](results/regression_pipeline_tuning/20261224T174148_458514a2-1ffb-4352-bf95-23112965ef0d.json) |
 
 
 </details>
 
 ## HistGradientBoostingRegressor pipeline (OpenMP-heavy)
 
-Loaded 20 result file(s) from `results/hgb_pipeline_tuning`, kept 16 after deduplicating 4 older run(s) with the same hardware/setup.
+Loaded 28 result file(s) from `results/hgb_pipeline_tuning`, kept 16 after deduplicating 12 older run(s) with the same hardware/setup.
 
 ### Apple M4 (arm64, 10 logical cores)
 
@@ -110,14 +110,14 @@ Runs: 8 total, 8 successful, 0 failed
 
 | Pixi env | Joblib backend | `n_jobs=1` | `n_jobs=2` | `n_jobs=4` | `n_jobs=8` | `n_jobs=16` | `n_jobs=32` | `n_jobs=64` | Run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| openblas-pthreads-freethreading | loky | 55.48s | 32.24s (1.72x) | 17.68s (3.14x) | 12.09s (4.59x) | 9.74s (5.70x) | 9.70s (5.72x) | 10.47s (5.30x) | [16ee7423-5f6b-4d58-9511-80f8dbcb32f4](results/hgb_pipeline_tuning/20261224T161731_16ee7423-5f6b-4d58-9511-80f8dbcb32f4.json) |
-| openblas-pthreads-freethreading | threading | 56.77s | 30.70s (1.85x) | 17.49s (3.25x) | 12.20s (4.65x) | 10.34s (5.49x) | 21.82s (2.60x) | 25.71s (2.21x) | [167eea1b-b6e4-45b0-984c-9e9192b719c6](results/hgb_pipeline_tuning/20261224T161423_167eea1b-b6e4-45b0-984c-9e9192b719c6.json) |
-| openblas-pthreads-gil | loky | 53.37s | 29.51s (1.81x) | 16.63s (3.21x) | 11.39s (4.69x) | 9.01s (5.92x) | **9.01s (5.93x)** | 9.28s (5.75x) | [86d2eaac-dd00-401a-af9f-cff3f1f9d72d](results/hgb_pipeline_tuning/20261224T142646_86d2eaac-dd00-401a-af9f-cff3f1f9d72d.json) |
-| openblas-pthreads-gil | threading | 52.96s | 46.71s (1.13x) | 47.90s (1.11x) | 52.09s (1.02x) | 55.79s (0.95x) | 62.21s (0.85x) | 63.88s (0.83x) | [4596af22-3c01-4b91-ad6a-3220d8fe5b67](results/hgb_pipeline_tuning/20261224T142013_4596af22-3c01-4b91-ad6a-3220d8fe5b67.json) |
-| pypi-freethreading | loky | 54.79s | 30.64s (1.79x) | 17.45s (3.14x) | 12.02s (4.56x) | 9.70s (5.65x) | 9.73s (5.63x) | 10.35s (5.29x) | [bb852e87-f680-4b76-b885-050d56093b64](results/hgb_pipeline_tuning/20261224T161140_bb852e87-f680-4b76-b885-050d56093b64.json) |
-| pypi-freethreading | threading | 55.11s | 30.46s (1.81x) | 17.57s (3.14x) | 12.05s (4.57x) | 10.40s (5.30x) | 23.07s (2.39x) | 58.60s (0.94x) | [33c4c8ff-45c2-4b67-a44a-f960d8617e20](results/hgb_pipeline_tuning/20261224T160801_33c4c8ff-45c2-4b67-a44a-f960d8617e20.json) |
-| pypi-gil | loky | 54.64s | 29.77s (1.84x) | 16.74s (3.26x) | 11.43s (4.78x) | **8.97s (6.09x)** | 9.18s (5.95x) | 9.49s (5.75x) | [de4f773c-e5ea-4348-bdfb-e54f6c92e7ce](results/hgb_pipeline_tuning/20261224T141034_de4f773c-e5ea-4348-bdfb-e54f6c92e7ce.json) |
-| pypi-gil | threading | 53.75s | 46.68s (1.15x) | 46.87s (1.15x) | 52.20s (1.03x) | 56.01s (0.96x) | 63.94s (0.84x) | 67.46s (0.80x) | [ea920c2f-7019-4ba4-bab0-adb37b2347d2](results/hgb_pipeline_tuning/20261224T140356_ea920c2f-7019-4ba4-bab0-adb37b2347d2.json) |
+| openblas-pthreads-freethreading | loky | 68.67s | 37.60s (1.83x) | 22.41s (3.06x) | 14.45s (4.75x) | 11.25s (6.10x) | 10.92s (6.29x) | 11.47s (5.99x) | [486ce2b8-c535-480e-a4e5-4748d5e3867f](results/hgb_pipeline_tuning/20261224T182716_486ce2b8-c535-480e-a4e5-4748d5e3867f.json) |
+| openblas-pthreads-freethreading | threading | 68.19s | 36.93s (1.85x) | 20.94s (3.26x) | 14.26s (4.78x) | 11.51s (5.92x) | 13.01s (5.24x) | 13.91s (4.90x) | [d629688f-8a0c-4df5-87c9-8eb41057b567](results/hgb_pipeline_tuning/20261224T182403_d629688f-8a0c-4df5-87c9-8eb41057b567.json) |
+| openblas-pthreads-gil | loky | 53.30s | 29.32s (1.82x) | 16.61s (3.21x) | 11.33s (4.70x) | **8.76s (6.08x)** | 8.78s (6.07x) | 9.28s (5.74x) | [cb056f59-caf5-4297-9728-5863408185e8](results/hgb_pipeline_tuning/20261224T182128_cb056f59-caf5-4297-9728-5863408185e8.json) |
+| openblas-pthreads-gil | threading | 53.25s | 46.50s (1.14x) | 46.82s (1.14x) | 52.77s (1.01x) | 55.75s (0.96x) | 61.86s (0.86x) | 63.99s (0.83x) | [67417f0b-47f4-4223-bc45-b8ab162636ec](results/hgb_pipeline_tuning/20261224T181456_67417f0b-47f4-4223-bc45-b8ab162636ec.json) |
+| pypi-freethreading | loky | 67.51s | 37.53s (1.80x) | 20.94s (3.22x) | 14.19s (4.76x) | 11.31s (5.97x) | 10.79s (6.26x) | 11.36s (5.94x) | [f48cf314-f5d2-4558-b069-b0995d776976](results/hgb_pipeline_tuning/20261224T181142_f48cf314-f5d2-4558-b069-b0995d776976.json) |
+| pypi-freethreading | threading | 67.83s | 36.36s (1.87x) | 20.77s (3.27x) | 13.93s (4.87x) | 11.40s (5.95x) | 12.76s (5.32x) | 14.43s (4.70x) | [e4512cee-978f-4a92-9cc4-a18964e1678d](results/hgb_pipeline_tuning/20261224T180831_e4512cee-978f-4a92-9cc4-a18964e1678d.json) |
+| pypi-gil | loky | 54.52s | 29.59s (1.84x) | 16.61s (3.28x) | 11.40s (4.78x) | 9.03s (6.04x) | **8.95s (6.09x)** | 9.47s (5.75x) | [ea60adbe-1e9c-472e-a900-7fc463b08512](results/hgb_pipeline_tuning/20261224T180554_ea60adbe-1e9c-472e-a900-7fc463b08512.json) |
+| pypi-gil | threading | 54.40s | 46.24s (1.18x) | 47.28s (1.15x) | 51.96s (1.05x) | 55.49s (0.98x) | 61.86s (0.88x) | 65.02s (0.84x) | [60bcc2db-8af0-46ed-b483-af2a4f94acaf](results/hgb_pipeline_tuning/20261224T175920_60bcc2db-8af0-46ed-b483-af2a4f94acaf.json) |
 
 
 </details>

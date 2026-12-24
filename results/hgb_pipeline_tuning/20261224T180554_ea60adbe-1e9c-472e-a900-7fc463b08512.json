@@ -1,0 +1,157 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 12,
+    "n_samples": 50000,
+    "openml_data_id": 42571,
+    "random_state": 42,
+    "script": "hgb_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T18:08:26.986060+00:00",
+  "recorded_at": "2026-12-24T18:05:54.525268+00:00",
+  "results_file": "20261224T180554_ea60adbe-1e9c-472e-a900-7fc463b08512.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "loky",
+    "max_n_workers": 1
+  },
+  "run_id": "ea60adbe-1e9c-472e-a900-7fc463b08512",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 64,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "pypi.org",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "pypi.org",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "pypi.org",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "pypi.org",
+        "version": "1.10.0"
+      },
+      "scipy": {
+        "channel": "pypi.org",
+        "version": "1.18.1"
+      },
+      "skrub": {
+        "channel": "pypi.org",
+        "version": "0.12.0"
+      },
+      "threadpoolctl": {
+        "channel": "pypi.org",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "pypi-gil"
+    },
+    "python": {
+      "gil_enabled": true,
+      "version": "3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:06:01) [GCC 15.3.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 54.52318662399921,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T18:05:54.533031+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 29.594726354996965,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T18:06:50.271147+00:00",
+      "speedup": 1.8423277840105172
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 16.608021829997597,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T18:07:21.639562+00:00",
+      "speedup": 3.2829428562960348
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 11.400390010996489,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T18:07:40.023195+00:00",
+      "speedup": 4.782572049851602
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 9.031939435997629,
+      "error": null,
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T18:07:53.321873+00:00",
+      "speedup": 6.0367086172757105
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 8.953305737995834,
+      "error": null,
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T18:08:04.328087+00:00",
+      "speedup": 6.089726880722386
+    },
+    {
+      "best_r2": 0.5478467695012866,
+      "duration_s": 9.474272788000235,
+      "error": null,
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T18:08:15.340117+00:00",
+      "speedup": 5.754867718507775
+    }
+  ]
+}
