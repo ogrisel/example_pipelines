@@ -187,7 +187,7 @@ param_grid = {
     "nystroem__gamma": np.logspace(-6, 6, 25),
 }
 # TODO: run for various values of n_jobs and plot a scalability curve.
-cpu_count = joblib.cpu_count(only_physical_cores=True)
+cpu_count = joblib.cpu_count(only_physical_cores=False)
 n_jobs_list = 2 ** np.arange(int(np.log2(cpu_count) + 1))
 
 n_iter = 30

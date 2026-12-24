@@ -1,0 +1,152 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T13:50:11.575070+00:00",
+  "recorded_at": "2026-12-24T13:49:33.679238+00:00",
+  "results_file": "20261224T134933_21af39b0-2438-4ff7-906d-6d04bcc3eeb1.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "loky",
+    "max_n_workers": 1
+  },
+  "run_id": "21af39b0-2438-4ff7-906d-6d04bcc3eeb1",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 64,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "pypi.org",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "pypi.org",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "pypi.org",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "pypi.org",
+        "version": "1.10.0"
+      },
+      "scipy": {
+        "channel": "pypi.org",
+        "version": "1.18.1"
+      },
+      "threadpoolctl": {
+        "channel": "pypi.org",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "pypi-freethreading"
+    },
+    "python": {
+      "gil_enabled": false,
+      "version": "3.14.11 free-threading build | packaged by conda-forge | (main, Dec  9 2026, 01:08:27) [GCC 15.3.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 64,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 9.845410631998675,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T13:49:33.683935+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 5.998786633001146,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T13:49:44.440543+00:00",
+      "speedup": 1.6412336751295808
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 3.387757184998918,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T13:49:51.920094+00:00",
+      "speedup": 2.906173640659497
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 2.2713618359994143,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T13:49:56.833380+00:00",
+      "speedup": 4.334584862682888
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 1.7224868449993664,
+      "error": null,
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T13:50:00.699820+00:00",
+      "speedup": 5.715811798842676
+    },
+    {
+      "best_r2": 0.8654160698254904,
+      "duration_s": 1.6061689680027484,
+      "error": null,
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T13:50:04.055858+00:00",
+      "speedup": 6.129747758880763
+    },
+    {
+      "best_r2": 0.8654159704844157,
+      "duration_s": 1.99440438399688,
+      "error": null,
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T13:50:07.400224+00:00",
+      "speedup": 4.936516742040053
+    }
+  ]
+}

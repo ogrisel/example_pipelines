@@ -161,7 +161,7 @@ def main():
     )
     run_record["benchmark"]["n_samples"] = N_SAMPLES
 
-    cpu_count = joblib.cpu_count(only_physical_cores=True)
+    cpu_count = joblib.cpu_count(only_physical_cores=False)
     n_jobs_list = 2 ** np.arange(int(np.log2(cpu_count) + 1))
     print(f"Benchmarking hyper-parameter tuning with n_iter={N_ITER}...")
     run_scalability_benchmark(

@@ -88,6 +88,13 @@ class BlasInfo:
         return self.implementation
 
 
+@dataclass(frozen=True)
+class TimingPoint:
+    n_jobs: int
+    duration_s: float | None
+    error: str | None
+
+
 @dataclass
 class RunAnalysis:
     run_id: str
@@ -109,7 +116,7 @@ class RunAnalysis:
     parallel_efficiency_at_max: float | None
     slowdown_at_max: float | None
     failed: bool
-    timing_points: list[tuple[int, float]]
+    timing_points: list[TimingPoint]
 
     @property
     def setup_label(self) -> str:
@@ -272,6 +279,16 @@ def successful_timings(record: dict) -> list[dict]:
 
 def analyze_record(record: dict) -> RunAnalysis:
     timings = successful_timings(record)
+    all_timings = record.get("timings", [])
+    timing_points = [
+        TimingPoint(
+            n_jobs=timing["n_jobs"],
+            duration_s=timing.get("duration_s"),
+            error=timing.get("error"),
+        )
+        for timing in all_timings
+    ]
+    failed = any(timing.get("error") is not None for timing in all_timings)
     hardware = hardware_key(record)
     setup = setup_key(record)
     distribution = distribution_from_record(record)
@@ -298,7 +315,7 @@ def analyze_record(record: dict) -> RunAnalysis:
             parallel_efficiency_at_max=None,
             slowdown_at_max=None,
             failed=True,
-            timing_points=[],
+            timing_points=timing_points,
         )
 
     baseline = next((t for t in timings if t["n_jobs"] == 1), timings[0])
@@ -363,10 +380,8 @@ def analyze_record(record: dict) -> RunAnalysis:
         parallel_efficiency_at_peak=parallel_efficiency_at_peak,
         parallel_efficiency_at_max=parallel_efficiency_at_max,
         slowdown_at_max=slowdown_at_max,
-        failed=False,
-        timing_points=[
-            (timing["n_jobs"], timing["duration_s"]) for timing in timings
-        ],
+        failed=failed,
+        timing_points=timing_points,
     )
 
 
@@ -538,16 +553,21 @@ def gil_comparison_rows(
     assert gil is not None and ft is not None
 
     label = comparison.key.label()
-    gil_timings = dict(gil.timing_points)
-    ft_timings = dict(ft.timing_points)
+    gil_timings = {point.n_jobs: point for point in gil.timing_points}
+    ft_timings = {point.n_jobs: point for point in ft.timing_points}
     verdicts = [
         faster_label(
-            gil_timings[n_jobs],
-            ft_timings[n_jobs],
+            gil_timings[n_jobs].duration_s,
+            ft_timings[n_jobs].duration_s,
             left_name="gil",
             right_name="no-gil",
         )
-        if n_jobs in gil_timings and n_jobs in ft_timings
+        if n_jobs in gil_timings
+        and n_jobs in ft_timings
+        and gil_timings[n_jobs].error is None
+        and ft_timings[n_jobs].error is None
+        and gil_timings[n_jobs].duration_s is not None
+        and ft_timings[n_jobs].duration_s is not None
         else "n/a"
         for n_jobs in n_jobs_values
     ]
@@ -561,14 +581,27 @@ def gil_wins_table(comparisons: list[GilComparison]) -> str:
     gil_wins: dict[int, int] = {}
     ft_wins: dict[int, int] = {}
     for comparison in comparisons:
-        gil_timings = dict(comparison.gil_run.timing_points)
-        ft_timings = dict(comparison.freethreading_run.timing_points)
+        gil_timings = {
+            point.n_jobs: point for point in comparison.gil_run.timing_points
+        }
+        ft_timings = {
+            point.n_jobs: point for point in comparison.freethreading_run.timing_points
+        }
         for n_jobs in gil_timings.keys() & ft_timings.keys():
             gil_wins.setdefault(n_jobs, 0)
             ft_wins.setdefault(n_jobs, 0)
-            if gil_timings[n_jobs] < ft_timings[n_jobs]:
+            gil_point = gil_timings[n_jobs]
+            ft_point = ft_timings[n_jobs]
+            if (
+                gil_point.error is not None
+                or ft_point.error is not None
+                or gil_point.duration_s is None
+                or ft_point.duration_s is None
+            ):
+                continue
+            if gil_point.duration_s < ft_point.duration_s:
                 gil_wins[n_jobs] += 1
-            elif gil_timings[n_jobs] > ft_timings[n_jobs]:
+            elif gil_point.duration_s > ft_point.duration_s:
                 ft_wins[n_jobs] += 1
     n_jobs_values = sorted(gil_wins)
     return md_table(
@@ -678,8 +711,29 @@ def fmt_timing_cell(
     return f"{fmt_seconds(duration_s)} ({fmt_speedup(speedup)})"
 
 
+def fmt_timing_point_cell(
+    point: TimingPoint | None,
+    *,
+    n_jobs: int,
+    baseline_duration_s: float | None,
+) -> str:
+    if point is None:
+        return fmt_timing_cell(
+            None, n_jobs=n_jobs, baseline_duration_s=baseline_duration_s
+        )
+    if point.error == "interrupted":
+        return "interrupted"
+    if point.error is not None:
+        return "failed"
+    return fmt_timing_cell(
+        point.duration_s,
+        n_jobs=n_jobs,
+        baseline_duration_s=baseline_duration_s,
+    )
+
+
 def measured_n_jobs_values(runs: list[RunAnalysis]) -> list[int]:
-    return sorted({n_jobs for run in runs for n_jobs, _ in run.timing_points})
+    return sorted({point.n_jobs for run in runs for point in run.timing_points})
 
 
 def fmt_parallel_efficiency(run: RunAnalysis) -> str:
@@ -699,11 +753,11 @@ def n_jobs_headers(n_jobs_values: list[int]) -> list[str]:
 
 
 def timing_columns(run: RunAnalysis, n_jobs_values: list[int]) -> list[str]:
-    timings_by_n_jobs = dict(run.timing_points)
+    timings_by_n_jobs = {point.n_jobs: point for point in run.timing_points}
     return [
         fmt_parallel_efficiency(run),
         *[
-            fmt_timing_cell(
+            fmt_timing_point_cell(
                 timings_by_n_jobs.get(n_jobs),
                 n_jobs=n_jobs,
                 baseline_duration_s=run.baseline_duration_s,
@@ -717,13 +771,11 @@ def report_full_results_table(
     runs: list[RunAnalysis],
     results_dir: Path,
 ) -> list[str]:
-    successful = [
-        run for run in sorted(runs, key=lambda item: item.sort_key) if not run.failed
-    ]
-    if not successful:
+    ordered_runs = sorted(runs, key=lambda item: item.sort_key)
+    if not ordered_runs:
         return []
 
-    n_jobs_values = measured_n_jobs_values(successful)
+    n_jobs_values = measured_n_jobs_values(ordered_runs)
     rows = [
         [
             *run_config_columns(run),
@@ -731,7 +783,7 @@ def report_full_results_table(
             *timing_columns(run, n_jobs_values),
             run_reference(run, results_dir),
         ]
-        for run in successful
+        for run in ordered_runs
     ]
 
     return [
@@ -822,40 +874,28 @@ def report_hardware(
 
     if not successful:
         lines.append("No successful runs for this hardware.")
-        if failed:
-            lines.extend(["", "#### Failed setups", ""])
-            lines.append(
-                md_table(
-                    [*RUN_CONFIG_HEADERS, "Results file"],
-                    [[*run_config_columns(run), results_file_link(
-                        run.results_file, results_dir, text=run.results_file
-                    )] for run in failed],
-                )
+    else:
+        rankings = {
+            "Fastest (absolute duration at best n_jobs)": top_runs(
+                successful,
+                lambda item: item.best_duration_s or float("inf"),
+            ),
+            "Slowest (absolute duration at best n_jobs)": top_runs(
+                successful,
+                lambda item: item.best_duration_s or float("-inf"),
+                reverse=True,
+            ),
+            "Best scalability": top_runs(
+                successful,
+                lambda item: item.peak_speedup or float("-inf"),
+                reverse=True,
+            ),
+            "Worst scalability": top_runs(successful, worst_scalability_sort_key),
+        }
+        for title, ranked_runs in rankings.items():
+            lines.extend(
+                [f"#### {title}", "", ranked_runs_table(ranked_runs, results_dir), ""]
             )
-        lines.append("")
-        return lines
-
-    rankings = {
-        "Fastest (absolute duration at best n_jobs)": top_runs(
-            successful,
-            lambda item: item.best_duration_s or float("inf"),
-        ),
-        "Slowest (absolute duration at best n_jobs)": top_runs(
-            successful,
-            lambda item: item.best_duration_s or float("-inf"),
-            reverse=True,
-        ),
-        "Best scalability": top_runs(
-            successful,
-            lambda item: item.peak_speedup or float("-inf"),
-            reverse=True,
-        ),
-        "Worst scalability": top_runs(successful, worst_scalability_sort_key),
-    }
-    for title, ranked_runs in rankings.items():
-        lines.extend(
-            [f"#### {title}", "", ranked_runs_table(ranked_runs, results_dir), ""]
-        )
 
     details_body = report_full_results_table(runs, results_dir)
     details_body.extend(report_gil_comparisons(runs))

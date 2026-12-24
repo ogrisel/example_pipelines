@@ -1,0 +1,142 @@
+{
+  "benchmark": {
+    "cv_n_splits": 3,
+    "cv_test_size": 0.2,
+    "n_iter": 30,
+    "openml_data_id": 42165,
+    "random_state": 42,
+    "script": "regression_pipeline_tuning.py"
+  },
+  "completed_at": "2026-12-24T13:58:48.150622+00:00",
+  "recorded_at": "2026-12-24T13:58:19.201781+00:00",
+  "results_file": "20261224T135819_577acb6d-92bc-4c9f-b53a-cfeb492dadda.json",
+  "run": {
+    "array_api_namespace": "numpy",
+    "device": "cpu",
+    "joblib_backend": "loky",
+    "max_n_workers": 1
+  },
+  "run_id": "577acb6d-92bc-4c9f-b53a-cfeb492dadda",
+  "system": {
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_cores": 64,
+      "manufacturer": "GenuineIntel",
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "physical_cores": 32
+    },
+    "os": {
+      "family": "Linux",
+      "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+      "version": "7.0.0-1021-aws"
+    },
+    "packages": {
+      "joblib": {
+        "channel": "local-build",
+        "version": "1.7.dev0"
+      },
+      "numpy": {
+        "channel": "conda-forge",
+        "version": "2.5.5"
+      },
+      "pandas": {
+        "channel": "conda-forge",
+        "version": "3.1.2"
+      },
+      "scikit-learn": {
+        "channel": "conda-forge",
+        "version": "1.10.0"
+      },
+      "scipy": {
+        "channel": "conda-forge",
+        "version": "1.18.1"
+      },
+      "threadpoolctl": {
+        "channel": "local-build",
+        "version": "3.9.0.dev0"
+      }
+    },
+    "pixi": {
+      "environment": "mkl-gil"
+    },
+    "python": {
+      "gil_enabled": true,
+      "version": "3.13.18 | packaged by conda-forge | (main, Nov 27 2026, 04:06:01) [GCC 15.3.0]"
+    },
+    "threadpool_libraries": [
+      {
+        "internal_api": "openmp",
+        "num_threads": 64,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "internal_api": "mkl",
+        "num_threads": 32,
+        "prefix": "libmkl_rt",
+        "threading_layer": "intel",
+        "user_api": "blas",
+        "version": "2026.3-Product"
+      }
+    ]
+  },
+  "timings": [
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 6.82940729999973,
+      "error": null,
+      "n_jobs": 1,
+      "recorded_at": "2026-12-24T13:58:19.205626+00:00",
+      "speedup": 1.0
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 4.194673486999818,
+      "error": null,
+      "n_jobs": 2,
+      "recorded_at": "2026-12-24T13:58:26.885232+00:00",
+      "speedup": 1.6281141598185198
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 2.5980762949984637,
+      "error": null,
+      "n_jobs": 4,
+      "recorded_at": "2026-12-24T13:58:32.294025+00:00",
+      "speedup": 2.628640010744476
+    },
+    {
+      "best_r2": 0.8654161095619202,
+      "duration_s": 1.7685977340006502,
+      "error": null,
+      "n_jobs": 8,
+      "recorded_at": "2026-12-24T13:58:36.142521+00:00",
+      "speedup": 3.8614814260511876
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 1.3980190770016634,
+      "error": null,
+      "n_jobs": 16,
+      "recorded_at": "2026-12-24T13:58:39.176793+00:00",
+      "speedup": 4.885060162874733
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 1.3353655860009894,
+      "error": null,
+      "n_jobs": 32,
+      "recorded_at": "2026-12-24T13:58:41.921855+00:00",
+      "speedup": 5.1142603730351555
+    },
+    {
+      "best_r2": 0.8654160896937052,
+      "duration_s": 1.668019427001127,
+      "error": null,
+      "n_jobs": 64,
+      "recorded_at": "2026-12-24T13:58:44.715328+00:00",
+      "speedup": 4.094321198811262
+    }
+  ]
+}
